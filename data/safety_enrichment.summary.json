@@ -1,0 +1,90 @@
+{
+  "base_rows": 914,
+  "enriched_rows": 914,
+  "region_count": 252,
+  "annual_business": {
+    "2021": {
+      "source_zip": "소상공인시장진흥공단_상가(상권)정보_20211231.zip",
+      "valid_rows": 2610762,
+      "regions": 252
+    },
+    "2022": {
+      "source_zip": "소상공인시장진흥공단_상가(상권)정보_20221231.zip",
+      "valid_rows": 2713872,
+      "regions": 252
+    },
+    "2023": {
+      "source_zip": "소상공인시장진흥공단_상가(상권)정보_20231231.zip",
+      "valid_rows": 2499475,
+      "regions": 250
+    },
+    "2024": {
+      "source_zip": "소상공인시장진흥공단_상가(상권)정보_20241231.zip",
+      "valid_rows": 2792831,
+      "regions": 252
+    },
+    "2025": {
+      "source_zip": "소상공인시장진흥공단_상가(상권)정보_20251231.zip",
+      "valid_rows": 2691370,
+      "regions": 252
+    }
+  },
+  "cctv": {
+    "source": "CCTV정보 (1).csv",
+    "total_rows": 365005,
+    "valid_coordinate_rows": 365001,
+    "unmatched_region_rows": 59485
+  },
+  "police": {
+    "police_station_count": {
+      "source": "경찰청_전국 경찰서 명칭 및 주소_20230627.csv",
+      "total_rows": 259,
+      "valid_coordinate_rows": 0,
+      "unmatched_region_rows": 60
+    },
+    "precinct_police_box_count": {
+      "source": "경찰청_전국 지구대 파출소 주소 현황_20251231.csv",
+      "total_rows": 2047,
+      "valid_coordinate_rows": 0,
+      "unmatched_region_rows": 154
+    },
+    "security_center_count": {
+      "source": "경찰청_전국 치안센터 주소 현황_20251231.csv",
+      "total_rows": 669,
+      "valid_coordinate_rows": 0,
+      "unmatched_region_rows": 370
+    }
+  },
+  "licensed_snapshot": {
+    "emergency_bell_count_snapshot_2026": {
+      "source": "안전비상벨위치정보.csv",
+      "total_rows": 88634,
+      "active_or_installed_rows": 88634,
+      "unmatched_region_rows": 16410
+    },
+    "karaoke_count_snapshot_2026": {
+      "source": "문화_노래연습장업.csv",
+      "total_rows": 64439,
+      "active_or_installed_rows": 26314,
+      "unmatched_region_rows": 4564
+    },
+    "lodging_count_snapshot_2026": {
+      "source": "문화_숙박업.csv",
+      "total_rows": 59092,
+      "active_or_installed_rows": 31447,
+      "unmatched_region_rows": 4977
+    },
+    "entertainment_count_snapshot_2026": {
+      "source": "식품_유흥주점영업.csv",
+      "total_rows": 53631,
+      "active_or_installed_rows": 25219,
+      "unmatched_region_rows": 3880
+    }
+  },
+  "warnings": [
+    "연도별 상권 변수는 해당 연도 말 자료를 기준으로 한 지역별 개수이며, 좌표 반경 밀도가 아니다.",
+    "CCTV·비상벨·경찰시설·인허가 업종 자료는 최신 스냅샷으로만 확보되어 current/snapshot 컬럼으로 분리했다.",
+    "current/snapshot 컬럼은 2021~2025 역사 학습 입력에 사용하면 미래정보 누수가 되므로 모델 학습에서 제외한다.",
+    "주소 기반 시설 지역 매칭 실패는 0이 아니라 별도 통계로 기록했다."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "source_files": [
+    "경찰청_범죄 발생 지역별 통계_20211231.csv",
+    "경찰청_범죄 발생 지역별 통계_20221231.csv",
+    "경찰청_범죄 발생 지역별 통계_20231231.csv",
+    "경찰청_범죄 발생 지역별 통계_20241231.csv",
+    "경찰청_범죄 발생 지역별 통계_20251231.csv"
+  ],
+  "year_summary": {
+    "2021": {
+      "source_region_columns": 87,
+      "matched_rows": 85,
+      "unmatched_rows": 2,
+      "spatial_units": [
+        "sido",
+        "sigungu",
+        "unmatched"
+      ]
+    },
+    "2022": {
+      "source_region_columns": 87,
+      "matched_rows": 85,
+      "unmatched_rows": 2,
+      "spatial_units": [
+        "sido",
+        "sigungu",
+        "unmatched"
+      ]
+    },
+    "2023": {
+      "source_region_columns": 247,
+      "matched_rows": 230,
+      "unmatched_rows": 17,
+      "spatial_units": [
+        "sido",
+        "sigungu",
+        "unmatched"
+      ]
+    },
+    "2024": {
+      "source_region_columns": 247,
+      "matched_rows": 230,
+      "unmatched_rows": 17,
+      "spatial_units": [
+        "sido",
+        "sigungu",
+        "unmatched"
+      ]
+    },
+    "2025": {
+      "source_region_columns": 246,
+      "matched_rows": 229,
+      "unmatched_rows": 17,
+      "spatial_units": [
+        "sido",
+        "sigungu",
+        "unmatched"
+      ]
+    }
+  },
+  "notes": [
+    "범죄 발생 통계의 지역 컬럼 구조가 연도별로 달라 원본 지역명과 표준 행정코드를 함께 보존했다.",
+    "2021년 인구는 1~6월 월간 총인구 평균이며 연말 인구가 아니다.",
+    "시설·상권 컬럼은 기준일 정렬 전이므로 빈 칸으로 두고 2차 통합 대상으로 보류했다.",
+    "spatial_unit이 sido인 행과 join_status가 unmatched인 행은 시군구 학습에 바로 사용하지 않는다.",
+    "다음 연도 정답값은 동일 region_code와 spatial_unit이 존재할 때만 연결했다."
+  ],
+  "row_count": 914,
+  "training_ready_rows": 585,
+  "population_2021_reference": "2021-12-31",
+  "population_2020_12_regions_available": 292
+}

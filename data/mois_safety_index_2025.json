@@ -1,0 +1,2262 @@
+[
+  {
+    "sido": "경기",
+    "sigungu": "수원시",
+    "traffic": 1,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 2
+  },
+  {
+    "sido": "경기",
+    "sigungu": "성남시",
+    "traffic": 2,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 1,
+    "infectious": 2
+  },
+  {
+    "sido": "경기",
+    "sigungu": "의정부시",
+    "traffic": 1,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 3
+  },
+  {
+    "sido": "경기",
+    "sigungu": "안양시",
+    "traffic": 2,
+    "fire": 1,
+    "crime": 3,
+    "life_safety": 2,
+    "suicide": 1,
+    "infectious": 2
+  },
+  {
+    "sido": "경기",
+    "sigungu": "부천시",
+    "traffic": 1,
+    "fire": 2,
+    "crime": 5,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 3
+  },
+  {
+    "sido": "경기",
+    "sigungu": "광명시",
+    "traffic": 2,
+    "fire": 2,
+    "crime": 3,
+    "life_safety": 2,
+    "suicide": 1,
+    "infectious": 2
+  },
+  {
+    "sido": "경기",
+    "sigungu": "평택시",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 5,
+    "life_safety": 3,
+    "suicide": 4,
+    "infectious": 2
+  },
+  {
+    "sido": "경기",
+    "sigungu": "동두천시",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 5,
+    "life_safety": 4,
+    "suicide": 4,
+    "infectious": 3
+  },
+  {
+    "sido": "경기",
+    "sigungu": "안산시",
+    "traffic": 2,
+    "fire": 2,
+    "crime": 5,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "경기",
+    "sigungu": "고양시",
+    "traffic": 2,
+    "fire": 2,
+    "crime": 3,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 3
+  },
+  {
+    "sido": "경기",
+    "sigungu": "과천시",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 2,
+    "life_safety": 1,
+    "suicide": 1,
+    "infectious": 2
+  },
+  {
+    "sido": "경기",
+    "sigungu": "구리시",
+    "traffic": 2,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 1,
+    "suicide": 2,
+    "infectious": 3
+  },
+  {
+    "sido": "경기",
+    "sigungu": "남양주시",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 3
+  },
+  {
+    "sido": "경기",
+    "sigungu": "오산시",
+    "traffic": 2,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 1,
+    "suicide": 3,
+    "infectious": 2
+  },
+  {
+    "sido": "경기",
+    "sigungu": "시흥시",
+    "traffic": 2,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 3,
+    "suicide": 2,
+    "infectious": 1
+  },
+  {
+    "sido": "경기",
+    "sigungu": "군포시",
+    "traffic": 1,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 3
+  },
+  {
+    "sido": "경기",
+    "sigungu": "의왕시",
+    "traffic": 1,
+    "fire": 1,
+    "crime": 2,
+    "life_safety": 1,
+    "suicide": 2,
+    "infectious": 2
+  },
+  {
+    "sido": "경기",
+    "sigungu": "하남시",
+    "traffic": 2,
+    "fire": 2,
+    "crime": 3,
+    "life_safety": 1,
+    "suicide": 1,
+    "infectious": 4
+  },
+  {
+    "sido": "경기",
+    "sigungu": "용인시",
+    "traffic": 1,
+    "fire": 1,
+    "crime": 3,
+    "life_safety": 1,
+    "suicide": 2,
+    "infectious": 1
+  },
+  {
+    "sido": "경기",
+    "sigungu": "파주시",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 2
+  },
+  {
+    "sido": "경기",
+    "sigungu": "이천시",
+    "traffic": 2,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 2,
+    "infectious": 2
+  },
+  {
+    "sido": "경기",
+    "sigungu": "안성시",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 4,
+    "suicide": 4,
+    "infectious": 2
+  },
+  {
+    "sido": "경기",
+    "sigungu": "김포시",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 4,
+    "life_safety": 3,
+    "suicide": 1,
+    "infectious": 1
+  },
+  {
+    "sido": "경기",
+    "sigungu": "화성시",
+    "traffic": 2,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 2,
+    "infectious": 1
+  },
+  {
+    "sido": "경기",
+    "sigungu": "광주시",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 2,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "경기",
+    "sigungu": "양주시",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "경기",
+    "sigungu": "포천시",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 4,
+    "suicide": 5,
+    "infectious": 4
+  },
+  {
+    "sido": "경기",
+    "sigungu": "여주시",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 4,
+    "infectious": 3
+  },
+  {
+    "sido": "강원",
+    "sigungu": "춘천시",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 4,
+    "infectious": 3
+  },
+  {
+    "sido": "강원",
+    "sigungu": "원주시",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 4,
+    "infectious": 2
+  },
+  {
+    "sido": "강원",
+    "sigungu": "강릉시",
+    "traffic": 4,
+    "fire": 3,
+    "crime": 4,
+    "life_safety": 4,
+    "suicide": 3,
+    "infectious": 5
+  },
+  {
+    "sido": "강원",
+    "sigungu": "동해시",
+    "traffic": 4,
+    "fire": 2,
+    "crime": 2,
+    "life_safety": 3,
+    "suicide": 4,
+    "infectious": 4
+  },
+  {
+    "sido": "강원",
+    "sigungu": "태백시",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 1,
+    "life_safety": 4,
+    "suicide": 5,
+    "infectious": 4
+  },
+  {
+    "sido": "강원",
+    "sigungu": "속초시",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 5,
+    "life_safety": 3,
+    "suicide": 5,
+    "infectious": 4
+  },
+  {
+    "sido": "강원",
+    "sigungu": "삼척시",
+    "traffic": 4,
+    "fire": 3,
+    "crime": 1,
+    "life_safety": 5,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "충북",
+    "sigungu": "청주시",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 1
+  },
+  {
+    "sido": "충북",
+    "sigungu": "충주시",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 4,
+    "infectious": 3
+  },
+  {
+    "sido": "충북",
+    "sigungu": "제천시",
+    "traffic": 4,
+    "fire": 3,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 4,
+    "infectious": 4
+  },
+  {
+    "sido": "충남",
+    "sigungu": "천안시",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 5,
+    "life_safety": 3,
+    "suicide": 2,
+    "infectious": 2
+  },
+  {
+    "sido": "충남",
+    "sigungu": "공주시",
+    "traffic": 5,
+    "fire": 3,
+    "crime": 1,
+    "life_safety": 5,
+    "suicide": 4,
+    "infectious": 4
+  },
+  {
+    "sido": "충남",
+    "sigungu": "보령시",
+    "traffic": 4,
+    "fire": 2,
+    "crime": 1,
+    "life_safety": 5,
+    "suicide": 5,
+    "infectious": 5
+  },
+  {
+    "sido": "충남",
+    "sigungu": "아산시",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 4,
+    "life_safety": 3,
+    "suicide": 2,
+    "infectious": 2
+  },
+  {
+    "sido": "충남",
+    "sigungu": "서산시",
+    "traffic": 4,
+    "fire": 3,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 3,
+    "infectious": 4
+  },
+  {
+    "sido": "충남",
+    "sigungu": "논산시",
+    "traffic": 4,
+    "fire": 5,
+    "crime": 2,
+    "life_safety": 5,
+    "suicide": 2,
+    "infectious": 5
+  },
+  {
+    "sido": "충남",
+    "sigungu": "계룡시",
+    "traffic": 1,
+    "fire": 1,
+    "crime": 1,
+    "life_safety": 1,
+    "suicide": 1,
+    "infectious": 1
+  },
+  {
+    "sido": "충남",
+    "sigungu": "당진시",
+    "traffic": 5,
+    "fire": 3,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 4,
+    "infectious": 4
+  },
+  {
+    "sido": "전북",
+    "sigungu": "전주시",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 2
+  },
+  {
+    "sido": "전북",
+    "sigungu": "군산시",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 4
+  },
+  {
+    "sido": "전북",
+    "sigungu": "익산시",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 4,
+    "infectious": 3
+  },
+  {
+    "sido": "전북",
+    "sigungu": "정읍시",
+    "traffic": 5,
+    "fire": 5,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 4,
+    "infectious": 4
+  },
+  {
+    "sido": "전북",
+    "sigungu": "남원시",
+    "traffic": 5,
+    "fire": 5,
+    "crime": 1,
+    "life_safety": 4,
+    "suicide": 5,
+    "infectious": 4
+  },
+  {
+    "sido": "전북",
+    "sigungu": "김제시",
+    "traffic": 4,
+    "fire": 5,
+    "crime": 1,
+    "life_safety": 5,
+    "suicide": 3,
+    "infectious": 5
+  },
+  {
+    "sido": "전남",
+    "sigungu": "목포시",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 5,
+    "life_safety": 3,
+    "suicide": 4,
+    "infectious": 3
+  },
+  {
+    "sido": "전남",
+    "sigungu": "여수시",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 4,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "전남",
+    "sigungu": "순천시",
+    "traffic": 4,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "전남",
+    "sigungu": "나주시",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 4,
+    "infectious": 4
+  },
+  {
+    "sido": "전남",
+    "sigungu": "광양시",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 2,
+    "suicide": 4,
+    "infectious": 2
+  },
+  {
+    "sido": "경북",
+    "sigungu": "포항시",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 4
+  },
+  {
+    "sido": "경북",
+    "sigungu": "경주시",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 4,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "경북",
+    "sigungu": "김천시",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 3,
+    "infectious": 4
+  },
+  {
+    "sido": "경북",
+    "sigungu": "안동시",
+    "traffic": 4,
+    "fire": 1,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 3,
+    "infectious": 5
+  },
+  {
+    "sido": "경북",
+    "sigungu": "구미시",
+    "traffic": 3,
+    "fire": 1,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 3,
+    "infectious": 1
+  },
+  {
+    "sido": "경북",
+    "sigungu": "영주시",
+    "traffic": 5,
+    "fire": 4,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 5,
+    "infectious": 4
+  },
+  {
+    "sido": "경북",
+    "sigungu": "영천시",
+    "traffic": 5,
+    "fire": 5,
+    "crime": 2,
+    "life_safety": 5,
+    "suicide": 4,
+    "infectious": 5
+  },
+  {
+    "sido": "경북",
+    "sigungu": "상주시",
+    "traffic": 5,
+    "fire": 5,
+    "crime": 2,
+    "life_safety": 5,
+    "suicide": 5,
+    "infectious": 5
+  },
+  {
+    "sido": "경북",
+    "sigungu": "문경시",
+    "traffic": 4,
+    "fire": 5,
+    "crime": 2,
+    "life_safety": 5,
+    "suicide": 5,
+    "infectious": 5
+  },
+  {
+    "sido": "경북",
+    "sigungu": "경산시",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "경남",
+    "sigungu": "창원시",
+    "traffic": 2,
+    "fire": 1,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 2
+  },
+  {
+    "sido": "경남",
+    "sigungu": "진주시",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 5,
+    "life_safety": 2,
+    "suicide": 3,
+    "infectious": 4
+  },
+  {
+    "sido": "경남",
+    "sigungu": "통영시",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 4,
+    "life_safety": 3,
+    "suicide": 4,
+    "infectious": 3
+  },
+  {
+    "sido": "경남",
+    "sigungu": "사천시",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 4,
+    "infectious": 4
+  },
+  {
+    "sido": "경남",
+    "sigungu": "김해시",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "경남",
+    "sigungu": "밀양시",
+    "traffic": 5,
+    "fire": 5,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 3,
+    "infectious": 4
+  },
+  {
+    "sido": "경남",
+    "sigungu": "거제시",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 4,
+    "life_safety": 3,
+    "suicide": 2,
+    "infectious": 2
+  },
+  {
+    "sido": "경남",
+    "sigungu": "양산시",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 3,
+    "infectious": 2
+  },
+  {
+    "sido": "부산",
+    "sigungu": "기장군",
+    "traffic": 1,
+    "fire": 2,
+    "crime": 5,
+    "life_safety": 1,
+    "suicide": 2,
+    "infectious": 1
+  },
+  {
+    "sido": "대구",
+    "sigungu": "달성군",
+    "traffic": 1,
+    "fire": 2,
+    "crime": 5,
+    "life_safety": 1,
+    "suicide": 3,
+    "infectious": 2
+  },
+  {
+    "sido": "대구",
+    "sigungu": "군위군",
+    "traffic": 5,
+    "fire": 4,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 2,
+    "infectious": 4
+  },
+  {
+    "sido": "인천",
+    "sigungu": "강화군",
+    "traffic": 1,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 4,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "인천",
+    "sigungu": "옹진군",
+    "traffic": 4,
+    "fire": 3,
+    "crime": 2,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 4
+  },
+  {
+    "sido": "울산",
+    "sigungu": "울주군",
+    "traffic": 1,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 1,
+    "suicide": 2,
+    "infectious": 2
+  },
+  {
+    "sido": "경기",
+    "sigungu": "연천군",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 5,
+    "life_safety": 4,
+    "suicide": 4,
+    "infectious": 2
+  },
+  {
+    "sido": "경기",
+    "sigungu": "가평군",
+    "traffic": 2,
+    "fire": 2,
+    "crime": 5,
+    "life_safety": 5,
+    "suicide": 3,
+    "infectious": 2
+  },
+  {
+    "sido": "경기",
+    "sigungu": "양평군",
+    "traffic": 2,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 3,
+    "infectious": 2
+  },
+  {
+    "sido": "강원",
+    "sigungu": "홍천군",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 3,
+    "suicide": 5,
+    "infectious": 3
+  },
+  {
+    "sido": "강원",
+    "sigungu": "횡성군",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 4,
+    "infectious": 3
+  },
+  {
+    "sido": "강원",
+    "sigungu": "영월군",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 5,
+    "infectious": 3
+  },
+  {
+    "sido": "강원",
+    "sigungu": "평창군",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 5,
+    "suicide": 4,
+    "infectious": 3
+  },
+  {
+    "sido": "강원",
+    "sigungu": "정선군",
+    "traffic": 4,
+    "fire": 1,
+    "crime": 3,
+    "life_safety": 4,
+    "suicide": 5,
+    "infectious": 2
+  },
+  {
+    "sido": "강원",
+    "sigungu": "철원군",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 5,
+    "life_safety": 1,
+    "suicide": 2,
+    "infectious": 2
+  },
+  {
+    "sido": "강원",
+    "sigungu": "화천군",
+    "traffic": 2,
+    "fire": 5,
+    "crime": 3,
+    "life_safety": 2,
+    "suicide": 1,
+    "infectious": 4
+  },
+  {
+    "sido": "강원",
+    "sigungu": "양구군",
+    "traffic": 1,
+    "fire": 1,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 3,
+    "infectious": 1
+  },
+  {
+    "sido": "강원",
+    "sigungu": "인제군",
+    "traffic": 2,
+    "fire": 1,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 1,
+    "infectious": 2
+  },
+  {
+    "sido": "강원",
+    "sigungu": "고성군",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 4,
+    "suicide": 2,
+    "infectious": 3
+  },
+  {
+    "sido": "강원",
+    "sigungu": "양양군",
+    "traffic": 3,
+    "fire": 5,
+    "crime": 4,
+    "life_safety": 5,
+    "suicide": 2,
+    "infectious": 3
+  },
+  {
+    "sido": "충북",
+    "sigungu": "보은군",
+    "traffic": 5,
+    "fire": 5,
+    "crime": 2,
+    "life_safety": 5,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "충북",
+    "sigungu": "옥천군",
+    "traffic": 3,
+    "fire": 1,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 1,
+    "infectious": 4
+  },
+  {
+    "sido": "충북",
+    "sigungu": "영동군",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 1,
+    "life_safety": 4,
+    "suicide": 4,
+    "infectious": 3
+  },
+  {
+    "sido": "충북",
+    "sigungu": "증평군",
+    "traffic": 2,
+    "fire": 1,
+    "crime": 4,
+    "life_safety": 1,
+    "suicide": 4,
+    "infectious": 1
+  },
+  {
+    "sido": "충북",
+    "sigungu": "진천군",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 5,
+    "life_safety": 2,
+    "suicide": 4,
+    "infectious": 1
+  },
+  {
+    "sido": "충북",
+    "sigungu": "괴산군",
+    "traffic": 3,
+    "fire": 5,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 1,
+    "infectious": 3
+  },
+  {
+    "sido": "충북",
+    "sigungu": "음성군",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 5,
+    "life_safety": 2,
+    "suicide": 4,
+    "infectious": 1
+  },
+  {
+    "sido": "충북",
+    "sigungu": "단양군",
+    "traffic": 5,
+    "fire": 2,
+    "crime": 2,
+    "life_safety": 5,
+    "suicide": 3,
+    "infectious": 4
+  },
+  {
+    "sido": "충남",
+    "sigungu": "금산군",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 4,
+    "suicide": 3,
+    "infectious": 2
+  },
+  {
+    "sido": "충남",
+    "sigungu": "부여군",
+    "traffic": 2,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 4
+  },
+  {
+    "sido": "충남",
+    "sigungu": "서천군",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 4,
+    "infectious": 4
+  },
+  {
+    "sido": "충남",
+    "sigungu": "청양군",
+    "traffic": 4,
+    "fire": 5,
+    "crime": 1,
+    "life_safety": 4,
+    "suicide": 5,
+    "infectious": 3
+  },
+  {
+    "sido": "충남",
+    "sigungu": "홍성군",
+    "traffic": 2,
+    "fire": 1,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 3,
+    "infectious": 2
+  },
+  {
+    "sido": "충남",
+    "sigungu": "예산군",
+    "traffic": 4,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 4,
+    "infectious": 2
+  },
+  {
+    "sido": "충남",
+    "sigungu": "태안군",
+    "traffic": 3,
+    "fire": 1,
+    "crime": 4,
+    "life_safety": 5,
+    "suicide": 5,
+    "infectious": 2
+  },
+  {
+    "sido": "전북",
+    "sigungu": "완주군",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 1,
+    "suicide": 2,
+    "infectious": 1
+  },
+  {
+    "sido": "전북",
+    "sigungu": "진안군",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 1,
+    "life_safety": 5,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "전북",
+    "sigungu": "무주군",
+    "traffic": 4,
+    "fire": 2,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 4,
+    "infectious": 3
+  },
+  {
+    "sido": "전북",
+    "sigungu": "장수군",
+    "traffic": 4,
+    "fire": 3,
+    "crime": 1,
+    "life_safety": 4,
+    "suicide": 4,
+    "infectious": 1
+  },
+  {
+    "sido": "전북",
+    "sigungu": "임실군",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 1,
+    "life_safety": 3,
+    "suicide": 2,
+    "infectious": 3
+  },
+  {
+    "sido": "전북",
+    "sigungu": "순창군",
+    "traffic": 5,
+    "fire": 3,
+    "crime": 1,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "전북",
+    "sigungu": "고창군",
+    "traffic": 4,
+    "fire": 3,
+    "crime": 2,
+    "life_safety": 3,
+    "suicide": 5,
+    "infectious": 4
+  },
+  {
+    "sido": "전북",
+    "sigungu": "부안군",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 2,
+    "suicide": 4,
+    "infectious": 3
+  },
+  {
+    "sido": "전남",
+    "sigungu": "담양군",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 2,
+    "life_safety": 3,
+    "suicide": 2,
+    "infectious": 4
+  },
+  {
+    "sido": "전남",
+    "sigungu": "곡성군",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 1,
+    "life_safety": 4,
+    "suicide": 4,
+    "infectious": 4
+  },
+  {
+    "sido": "전남",
+    "sigungu": "구례군",
+    "traffic": 3,
+    "fire": 5,
+    "crime": 3,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 4
+  },
+  {
+    "sido": "전남",
+    "sigungu": "고흥군",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 4
+  },
+  {
+    "sido": "전남",
+    "sigungu": "보성군",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 4,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "전남",
+    "sigungu": "화순군",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 2,
+    "life_safety": 1,
+    "suicide": 4,
+    "infectious": 2
+  },
+  {
+    "sido": "전남",
+    "sigungu": "장흥군",
+    "traffic": 4,
+    "fire": 5,
+    "crime": 2,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 5
+  },
+  {
+    "sido": "전남",
+    "sigungu": "강진군",
+    "traffic": 4,
+    "fire": 2,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 4,
+    "infectious": 5
+  },
+  {
+    "sido": "전남",
+    "sigungu": "해남군",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 2,
+    "suicide": 3,
+    "infectious": 5
+  },
+  {
+    "sido": "전남",
+    "sigungu": "영암군",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 2
+  },
+  {
+    "sido": "전남",
+    "sigungu": "무안군",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 4,
+    "life_safety": 1,
+    "suicide": 1,
+    "infectious": 4
+  },
+  {
+    "sido": "전남",
+    "sigungu": "함평군",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 2,
+    "life_safety": 3,
+    "suicide": 4,
+    "infectious": 3
+  },
+  {
+    "sido": "전남",
+    "sigungu": "영광군",
+    "traffic": 1,
+    "fire": 3,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 3
+  },
+  {
+    "sido": "전남",
+    "sigungu": "장성군",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "전남",
+    "sigungu": "완도군",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 2,
+    "suicide": 4,
+    "infectious": 4
+  },
+  {
+    "sido": "전남",
+    "sigungu": "진도군",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 5,
+    "infectious": 5
+  },
+  {
+    "sido": "전남",
+    "sigungu": "신안군",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 2,
+    "life_safety": 2,
+    "suicide": 3,
+    "infectious": 5
+  },
+  {
+    "sido": "경북",
+    "sigungu": "의성군",
+    "traffic": 5,
+    "fire": 4,
+    "crime": 2,
+    "life_safety": 3,
+    "suicide": 2,
+    "infectious": 5
+  },
+  {
+    "sido": "경북",
+    "sigungu": "청송군",
+    "traffic": 5,
+    "fire": 2,
+    "crime": 3,
+    "life_safety": 5,
+    "suicide": 4,
+    "infectious": 5
+  },
+  {
+    "sido": "경북",
+    "sigungu": "영양군",
+    "traffic": 4,
+    "fire": 3,
+    "crime": 2,
+    "life_safety": 3,
+    "suicide": 2,
+    "infectious": 4
+  },
+  {
+    "sido": "경북",
+    "sigungu": "영덕군",
+    "traffic": 2,
+    "fire": 4,
+    "crime": 4,
+    "life_safety": 4,
+    "suicide": 2,
+    "infectious": 4
+  },
+  {
+    "sido": "경북",
+    "sigungu": "청도군",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 4,
+    "life_safety": 4,
+    "suicide": 2,
+    "infectious": 3
+  },
+  {
+    "sido": "경북",
+    "sigungu": "고령군",
+    "traffic": 4,
+    "fire": 3,
+    "crime": 2,
+    "life_safety": 3,
+    "suicide": 2,
+    "infectious": 2
+  },
+  {
+    "sido": "경북",
+    "sigungu": "성주군",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 4,
+    "suicide": 4,
+    "infectious": 2
+  },
+  {
+    "sido": "경북",
+    "sigungu": "칠곡군",
+    "traffic": 1,
+    "fire": 1,
+    "crime": 5,
+    "life_safety": 2,
+    "suicide": 4,
+    "infectious": 2
+  },
+  {
+    "sido": "경북",
+    "sigungu": "예천군",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 1,
+    "infectious": 2
+  },
+  {
+    "sido": "경북",
+    "sigungu": "봉화군",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 5,
+    "infectious": 4
+  },
+  {
+    "sido": "경북",
+    "sigungu": "울진군",
+    "traffic": 2,
+    "fire": 5,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 3,
+    "infectious": 2
+  },
+  {
+    "sido": "경북",
+    "sigungu": "울릉군",
+    "traffic": 1,
+    "fire": 2,
+    "crime": 1,
+    "life_safety": 2,
+    "suicide": 1,
+    "infectious": 1
+  },
+  {
+    "sido": "경남",
+    "sigungu": "의령군",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 2,
+    "life_safety": 3,
+    "suicide": 4,
+    "infectious": 2
+  },
+  {
+    "sido": "경남",
+    "sigungu": "함안군",
+    "traffic": 2,
+    "fire": 4,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 3
+  },
+  {
+    "sido": "경남",
+    "sigungu": "창녕군",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 4,
+    "life_safety": 3,
+    "suicide": 1,
+    "infectious": 4
+  },
+  {
+    "sido": "경남",
+    "sigungu": "고성군",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 2,
+    "suicide": 3,
+    "infectious": 4
+  },
+  {
+    "sido": "경남",
+    "sigungu": "남해군",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 4
+  },
+  {
+    "sido": "경남",
+    "sigungu": "하동군",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 2,
+    "infectious": 4
+  },
+  {
+    "sido": "경남",
+    "sigungu": "산청군",
+    "traffic": 5,
+    "fire": 4,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "경남",
+    "sigungu": "함양군",
+    "traffic": 5,
+    "fire": 2,
+    "crime": 3,
+    "life_safety": 4,
+    "suicide": 2,
+    "infectious": 3
+  },
+  {
+    "sido": "경남",
+    "sigungu": "거창군",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "경남",
+    "sigungu": "합천군",
+    "traffic": 4,
+    "fire": 3,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 3,
+    "infectious": 5
+  },
+  {
+    "sido": "서울",
+    "sigungu": "종로구",
+    "traffic": 3,
+    "fire": 5,
+    "crime": 5,
+    "life_safety": 4,
+    "suicide": 3,
+    "infectious": 4
+  },
+  {
+    "sido": "서울",
+    "sigungu": "중구",
+    "traffic": 5,
+    "fire": 5,
+    "crime": 5,
+    "life_safety": 4,
+    "suicide": 2,
+    "infectious": 2
+  },
+  {
+    "sido": "서울",
+    "sigungu": "용산구",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 5,
+    "life_safety": 3,
+    "suicide": 1,
+    "infectious": 3
+  },
+  {
+    "sido": "서울",
+    "sigungu": "성동구",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 2,
+    "life_safety": 2,
+    "suicide": 3,
+    "infectious": 2
+  },
+  {
+    "sido": "서울",
+    "sigungu": "광진구",
+    "traffic": 5,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 2
+  },
+  {
+    "sido": "서울",
+    "sigungu": "동대문구",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 3
+  },
+  {
+    "sido": "서울",
+    "sigungu": "중랑구",
+    "traffic": 4,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 1,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "서울",
+    "sigungu": "성북구",
+    "traffic": 5,
+    "fire": 4,
+    "crime": 1,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 3
+  },
+  {
+    "sido": "서울",
+    "sigungu": "강북구",
+    "traffic": 2,
+    "fire": 5,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 4,
+    "infectious": 5
+  },
+  {
+    "sido": "서울",
+    "sigungu": "도봉구",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 1,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 4
+  },
+  {
+    "sido": "서울",
+    "sigungu": "노원구",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 2,
+    "life_safety": 1,
+    "suicide": 2,
+    "infectious": 2
+  },
+  {
+    "sido": "서울",
+    "sigungu": "은평구",
+    "traffic": 1,
+    "fire": 5,
+    "crime": 2,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 2
+  },
+  {
+    "sido": "서울",
+    "sigungu": "서대문구",
+    "traffic": 4,
+    "fire": 5,
+    "crime": 2,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 3
+  },
+  {
+    "sido": "서울",
+    "sigungu": "마포구",
+    "traffic": 5,
+    "fire": 4,
+    "crime": 4,
+    "life_safety": 3,
+    "suicide": 2,
+    "infectious": 3
+  },
+  {
+    "sido": "서울",
+    "sigungu": "양천구",
+    "traffic": 4,
+    "fire": 3,
+    "crime": 2,
+    "life_safety": 1,
+    "suicide": 1,
+    "infectious": 3
+  },
+  {
+    "sido": "서울",
+    "sigungu": "강서구",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 2,
+    "life_safety": 2,
+    "suicide": 2,
+    "infectious": 3
+  },
+  {
+    "sido": "서울",
+    "sigungu": "구로구",
+    "traffic": 5,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 2,
+    "infectious": 4
+  },
+  {
+    "sido": "서울",
+    "sigungu": "금천구",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 4,
+    "infectious": 2
+  },
+  {
+    "sido": "서울",
+    "sigungu": "영등포구",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 1,
+    "infectious": 3
+  },
+  {
+    "sido": "서울",
+    "sigungu": "동작구",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 2,
+    "life_safety": 2,
+    "suicide": 1,
+    "infectious": 1
+  },
+  {
+    "sido": "서울",
+    "sigungu": "관악구",
+    "traffic": 4,
+    "fire": 3,
+    "crime": 4,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "서울",
+    "sigungu": "서초구",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 2,
+    "suicide": 1,
+    "infectious": 1
+  },
+  {
+    "sido": "서울",
+    "sigungu": "강남구",
+    "traffic": 5,
+    "fire": 4,
+    "crime": 4,
+    "life_safety": 3,
+    "suicide": 2,
+    "infectious": 1
+  },
+  {
+    "sido": "서울",
+    "sigungu": "송파구",
+    "traffic": 4,
+    "fire": 4,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 1,
+    "infectious": 2
+  },
+  {
+    "sido": "서울",
+    "sigungu": "강동구",
+    "traffic": 4,
+    "fire": 3,
+    "crime": 2,
+    "life_safety": 1,
+    "suicide": 2,
+    "infectious": 2
+  },
+  {
+    "sido": "부산",
+    "sigungu": "중구",
+    "traffic": 2,
+    "fire": 2,
+    "crime": 5,
+    "life_safety": 4,
+    "suicide": 4,
+    "infectious": 1
+  },
+  {
+    "sido": "부산",
+    "sigungu": "서구",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 4,
+    "life_safety": 2,
+    "suicide": 4,
+    "infectious": 3
+  },
+  {
+    "sido": "부산",
+    "sigungu": "동구",
+    "traffic": 4,
+    "fire": 5,
+    "crime": 5,
+    "life_safety": 3,
+    "suicide": 2,
+    "infectious": 5
+  },
+  {
+    "sido": "부산",
+    "sigungu": "영도구",
+    "traffic": 4,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 4,
+    "suicide": 5,
+    "infectious": 4
+  },
+  {
+    "sido": "부산",
+    "sigungu": "부산진구",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 5,
+    "life_safety": 3,
+    "suicide": 4,
+    "infectious": 4
+  },
+  {
+    "sido": "부산",
+    "sigungu": "동래구",
+    "traffic": 2,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 1,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "부산",
+    "sigungu": "남구",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 2,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 4
+  },
+  {
+    "sido": "부산",
+    "sigungu": "북구",
+    "traffic": 2,
+    "fire": 2,
+    "crime": 3,
+    "life_safety": 2,
+    "suicide": 4,
+    "infectious": 4
+  },
+  {
+    "sido": "부산",
+    "sigungu": "해운대구",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 2,
+    "suicide": 4,
+    "infectious": 3
+  },
+  {
+    "sido": "부산",
+    "sigungu": "사하구",
+    "traffic": 1,
+    "fire": 5,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "부산",
+    "sigungu": "금정구",
+    "traffic": 4,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 2,
+    "suicide": 5,
+    "infectious": 4
+  },
+  {
+    "sido": "부산",
+    "sigungu": "강서구",
+    "traffic": 5,
+    "fire": 3,
+    "crime": 1,
+    "life_safety": 4,
+    "suicide": 1,
+    "infectious": 1
+  },
+  {
+    "sido": "부산",
+    "sigungu": "연제구",
+    "traffic": 1,
+    "fire": 3,
+    "crime": 1,
+    "life_safety": 1,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "부산",
+    "sigungu": "수영구",
+    "traffic": 2,
+    "fire": 4,
+    "crime": 4,
+    "life_safety": 4,
+    "suicide": 3,
+    "infectious": 4
+  },
+  {
+    "sido": "부산",
+    "sigungu": "사상구",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 3,
+    "suicide": 4,
+    "infectious": 5
+  },
+  {
+    "sido": "대구",
+    "sigungu": "중구",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 5,
+    "life_safety": 4,
+    "suicide": 4,
+    "infectious": 4
+  },
+  {
+    "sido": "대구",
+    "sigungu": "동구",
+    "traffic": 4,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 4,
+    "suicide": 3,
+    "infectious": 5
+  },
+  {
+    "sido": "대구",
+    "sigungu": "서구",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 4,
+    "suicide": 5,
+    "infectious": 5
+  },
+  {
+    "sido": "대구",
+    "sigungu": "남구",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 4,
+    "suicide": 5,
+    "infectious": 5
+  },
+  {
+    "sido": "대구",
+    "sigungu": "북구",
+    "traffic": 2,
+    "fire": 2,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 4,
+    "infectious": 4
+  },
+  {
+    "sido": "대구",
+    "sigungu": "수성구",
+    "traffic": 1,
+    "fire": 2,
+    "crime": 2,
+    "life_safety": 3,
+    "suicide": 2,
+    "infectious": 3
+  },
+  {
+    "sido": "대구",
+    "sigungu": "달서구",
+    "traffic": 1,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 4
+  },
+  {
+    "sido": "인천",
+    "sigungu": "중구",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 5,
+    "suicide": 3,
+    "infectious": 2
+  },
+  {
+    "sido": "인천",
+    "sigungu": "동구",
+    "traffic": 1,
+    "fire": 3,
+    "crime": 1,
+    "life_safety": 5,
+    "suicide": 5,
+    "infectious": 1
+  },
+  {
+    "sido": "인천",
+    "sigungu": "미추홀구",
+    "traffic": 4,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 5,
+    "suicide": 4,
+    "infectious": 4
+  },
+  {
+    "sido": "인천",
+    "sigungu": "연수구",
+    "traffic": 1,
+    "fire": 1,
+    "crime": 2,
+    "life_safety": 3,
+    "suicide": 2,
+    "infectious": 2
+  },
+  {
+    "sido": "인천",
+    "sigungu": "남동구",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 3,
+    "life_safety": 5,
+    "suicide": 4,
+    "infectious": 3
+  },
+  {
+    "sido": "인천",
+    "sigungu": "부평구",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 4,
+    "suicide": 3,
+    "infectious": 4
+  },
+  {
+    "sido": "인천",
+    "sigungu": "계양구",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 4,
+    "infectious": 3
+  },
+  {
+    "sido": "인천",
+    "sigungu": "서구",
+    "traffic": 4,
+    "fire": 1,
+    "crime": 1,
+    "life_safety": 4,
+    "suicide": 3,
+    "infectious": 2
+  },
+  {
+    "sido": "광주",
+    "sigungu": "동구",
+    "traffic": 4,
+    "fire": 1,
+    "crime": 4,
+    "life_safety": 5,
+    "suicide": 4,
+    "infectious": 2
+  },
+  {
+    "sido": "광주",
+    "sigungu": "서구",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 5,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "광주",
+    "sigungu": "남구",
+    "traffic": 3,
+    "fire": 2,
+    "crime": 2,
+    "life_safety": 2,
+    "suicide": 3,
+    "infectious": 2
+  },
+  {
+    "sido": "광주",
+    "sigungu": "북구",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 4,
+    "suicide": 4,
+    "infectious": 5
+  },
+  {
+    "sido": "광주",
+    "sigungu": "광산구",
+    "traffic": 4,
+    "fire": 2,
+    "crime": 3,
+    "life_safety": 5,
+    "suicide": 4,
+    "infectious": 2
+  },
+  {
+    "sido": "대전",
+    "sigungu": "동구",
+    "traffic": 2,
+    "fire": 3,
+    "crime": 3,
+    "life_safety": 4,
+    "suicide": 5,
+    "infectious": 3
+  },
+  {
+    "sido": "대전",
+    "sigungu": "중구",
+    "traffic": 3,
+    "fire": 4,
+    "crime": 4,
+    "life_safety": 4,
+    "suicide": 5,
+    "infectious": 4
+  },
+  {
+    "sido": "대전",
+    "sigungu": "서구",
+    "traffic": 2,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 3
+  },
+  {
+    "sido": "대전",
+    "sigungu": "유성구",
+    "traffic": 2,
+    "fire": 1,
+    "crime": 2,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 1
+  },
+  {
+    "sido": "대전",
+    "sigungu": "대덕구",
+    "traffic": 3,
+    "fire": 3,
+    "crime": 2,
+    "life_safety": 4,
+    "suicide": 3,
+    "infectious": 4
+  },
+  {
+    "sido": "울산",
+    "sigungu": "중구",
+    "traffic": 2,
+    "fire": 1,
+    "crime": 1,
+    "life_safety": 2,
+    "suicide": 4,
+    "infectious": 4
+  },
+  {
+    "sido": "울산",
+    "sigungu": "남구",
+    "traffic": 2,
+    "fire": 2,
+    "crime": 4,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 2
+  },
+  {
+    "sido": "울산",
+    "sigungu": "동구",
+    "traffic": 2,
+    "fire": 1,
+    "crime": 2,
+    "life_safety": 3,
+    "suicide": 3,
+    "infectious": 2
+  },
+  {
+    "sido": "울산",
+    "sigungu": "북구",
+    "traffic": 2,
+    "fire": 1,
+    "crime": 2,
+    "life_safety": 1,
+    "suicide": 2,
+    "infectious": 2
+  }
+]

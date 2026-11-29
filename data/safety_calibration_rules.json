@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "baseYear": 2025,
+  "targetPredictionYear": 2026,
+  "recommendedModel": "persistence_baseline",
+  "researchMlModel": "ElasticNet_alpha_0.5_l1_0.7",
+  "regionalScoreRange": {
+    "min": 40.0,
+    "max": 80.0
+  },
+  "layerSeparation": {
+    "regionalLayer": "구/시·군 평균 점수: 최소 40점 ~ 최대 80점 범위로 정규화",
+    "pinLocationLayer": "지도 핀 이동/클릭 위치 반경 300m 시설·야간상권 기반 ±20점 보정 (최종 0~100점 산출)"
+  },
+  "calibration": {
+    "regionalMinScore": 40.0,
+    "regionalMaxScore": 80.0,
+    "rawMinScore": 7.87,
+    "rawMaxScore": 92.34,
+    "gradeThresholds": {
+      "1등급 (매우 안전)": ">=72",
+      "2등급 (안전)": "64~71.9",
+      "3등급 (보통)": "56~63.9",
+      "4등급 (주의)": "48~55.9",
+      "5등급 (취약)": "<48"
+    },
+    "perceivedSafetyNote": "체감안전 참고지수는 가시적 방범 인프라와 야간상권 밀도를 분리 반영한 참고값이며, 행정안전부 지역안전지수·체감안전도는 외부 검증 전용으로 유지합니다."
+  },
+  "regionCount": 227
+}

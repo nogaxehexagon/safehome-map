@@ -1,0 +1,13 @@
+﻿feature,coefficient
+crime_rate_per_100k,485.24588549544814
+serious_crime_rate_per_100k,359.612554886098
+violent_crime_rate_per_100k,650.9319485683036
+theft_rate_per_100k,542.8772489121914
+resident_population,43.90095556071967
+business_total_count_lag1,25.229454948503356
+convenience_store_count_lag1,54.356412483580684
+bar_count_lag1,-55.28943512220939
+karaoke_count_lag1,14.149682415302996
+entertainment_business_count_lag1,33.42289353358702
+lodging_business_count_lag1,0.0
+night_business_count_lag1,-56.62895036473438

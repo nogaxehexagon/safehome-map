@@ -1,0 +1,33 @@
+{
+  "crime_time_analysis": {
+    "2019": {
+      "known_total": 1173497,
+      "night_18_06_ratio": 0.4777,
+      "late_night_21_03_ratio": 0.2545,
+      "violent_night_18_06_ratio": 0.6246,
+      "violent_late_night_21_03_ratio": 0.3556
+    },
+    "2025": {
+      "known_total": 1568466,
+      "night_18_06_ratio": 0.7043,
+      "late_night_21_03_ratio": 0.5738,
+      "violent_night_18_06_ratio": 0.678,
+      "violent_late_night_21_03_ratio": 0.4754
+    }
+  },
+  "ridge_standardized_coefficients_on_crime_rate": {
+    "police_per_10k": -346.86,
+    "cctv_per_10k": -170.38,
+    "bell_per_10k": -245.18,
+    "conv_per_10k": 510.97,
+    "night_biz_per_10k": 14.84
+  },
+  "learned_300m_caps": {
+    "police_max_bonus": 8.0,
+    "cctv_max_bonus": 5.1,
+    "bell_max_bonus": 5.1,
+    "convenience_max_bonus": 1.8,
+    "night_business_max_penalty": -11.4
+  },
+  "interpretation": "2025년 기준 전체 범죄의 70.4%(강력·폭력은 67.8%)가 야간(18~06시)에 발생하며, 전국 227개 시군구 Ridge 회귀에서 야간 상권 밀도 계수가 가장 큰 양(+)의 범죄율 상관관계를 보였습니다. 편의점은 야간상권과 분리해 생활안전 보조 가점만 유지했습니다."
+}

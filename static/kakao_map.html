@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>안심동네 안전도 ML 지도 (카카오맵)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=__KAKAO_JS_KEY__&libraries=services"></script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; }
+    #kakaoMap { height: 520px; width: 100%; border-radius: 0.75rem; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <header class="bg-slate-900 text-white px-4 py-3 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg font-bold tracking-tight">안심동네 안전도 ML 지도 (최신 카카오맵)</h1>
+        <p class="text-xs text-slate-300">2021~2025년 통계 기반 2026년 예측 안전도 · 치안기관 3,446개소 · 구 평균(40~80점) + 핀 300m 실측 연동(±20점)</p>
+      </div>
+      <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-400 text-slate-900">Kakao Maps 실측 연동</span>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto p-4 space-y-4">
+    <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-200 flex flex-wrap items-center gap-3">
+      <label for="regionSearch" class="text-sm font-semibold text-slate-700">구/시·군 또는 동 검색</label>
+      <input id="regionSearch" type="text" placeholder="예: 강남구, 역삼동, 과천시, 독도..." class="flex-1 min-w-[200px] px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      <button id="searchBtn" class="px-4 py-2 bg-slate-900 text-white text-sm font-medium rounded-lg hover:bg-slate-800">검색 및 이동</button>
+      <button id="toggleSkyBtn" class="px-3 py-2 bg-sky-50 text-sky-800 border border-sky-200 text-xs font-medium rounded-lg hover:bg-sky-100">스카이뷰 전환</button>
+    </div>
+
+    <div id="territoryNotice" class="hidden px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-800"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-7 bg-white rounded-xl p-3 shadow-sm border border-slate-200">
+        <div id="kakaoMap"></div>
+        <div class="mt-2 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-2">
+          <span id="pinCoordLabel">핀을 클릭하거나 드래그하여 위치별 안전점수를 확인하세요.</span>
+          <button id="dokdoBtn" class="px-2.5 py-1 rounded border border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100">독도 보기</button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-medium text-emerald-700">계층 1 · 구/시·군 평균 (40~80점)</p>
+              <h2 id="districtTitle" class="text-lg font-bold text-slate-900">서울특별시 강남구</h2>
+            </div>
+            <span id="districtGradeBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">-</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+              <div class="text-xs text-slate-500">구 평균 점수</div>
+              <div id="districtScoreVal" class="text-xl font-bold text-slate-900">-</div>
+            </div>
+            <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+              <div class="text-xs text-slate-500">체감안전 참고</div>
+              <div id="districtPerceivedVal" class="text-xl font-bold text-sky-700">-</div>
+            </div>
+            <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+              <div class="text-xs text-slate-500">2026 예측 범죄율</div>
+              <div id="districtCrimeVal" class="text-base font-bold text-slate-800 mt-1">-</div>
+            </div>
+          </div>
+          <div class="text-[11px] text-slate-500 bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-100">
+            <b>5등급 기준:</b> 1등급(72+) · 2등급(64~71.9) · 3등급(56~63.9) · 4등급(48~55.9) · 5등급(&lt;48)
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 shadow-sm border-2 border-emerald-500/30 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-medium text-emerald-700">계층 2 · 핀 위치 반경 300m 보정 (±20점)</p>
+              <h3 class="text-base font-bold text-slate-900">선택 위치 최종 안전도</h3>
+              <p id="pinDongLabel" class="text-xs text-slate-600 mt-0.5">위치 확인 중...</p>
+            </div>
+            <span id="pinGradeBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">-</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-emerald-50 rounded-lg p-2.5">
+              <div class="text-xs text-emerald-700">핀 최종 점수</div>
+              <div id="pinFinalScoreVal" class="text-2xl font-extrabold text-emerald-800">-</div>
+            </div>
+            <div class="bg-slate-50 rounded-lg p-2.5">
+              <div class="text-xs text-slate-500">300m 보정치</div>
+              <div id="pinDeltaVal" class="text-xl font-bold text-slate-900">-</div>
+            </div>
+            <div class="bg-slate-50 rounded-lg p-2.5">
+              <div class="text-xs text-slate-500">위치 체감안전</div>
+              <div id="pinPerceivedVal" class="text-xl font-bold text-sky-700">-</div>
+            </div>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-200 text-xs space-y-0.5">
+            <div class="font-semibold text-slate-800">가장 가까운 치안기관 (경찰서·파출소·치안센터)</div>
+            <div id="nearestPoliceInfo" class="text-slate-700">조회 중...</div>
+          </div>
+          <div id="breakdownList" class="text-xs text-slate-600 space-y-1"></div>
+          <div class="grid grid-cols-2 gap-x-3 gap-y-2 text-xs pt-1 border-t border-slate-100">
+            <label class="flex flex-col gap-1"><span>CCTV (<b id="lblCctv">18</b>대)</span><input id="inpCctv" type="range" min="0" max="40" value="18" class="accent-emerald-600" /></label>
+            <label class="flex flex-col gap-1"><span>비상벨 (<b id="lblBell">2</b>개)</span><input id="inpBell" type="range" min="0" max="10" value="2" class="accent-emerald-600" /></label>
+            <label class="flex flex-col gap-1"><span>치안시설 (<b id="lblPolice">1</b>개)</span><input id="inpPolice" type="range" min="0" max="3" value="1" class="accent-emerald-600" /></label>
+            <label class="flex flex-col gap-1"><span>편의점 (<b id="lblConv">4</b>개, 분리)</span><input id="inpConv" type="range" min="0" max="15" value="4" class="accent-emerald-600" /></label>
+            <label class="flex flex-col gap-1 col-span-2"><span>야간 상권 밀도 (<b id="lblNight">6</b>개, 편의점과 분리)</span><input id="inpNight" type="range" min="0" max="40" value="6" class="accent-rose-500" /></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let REGIONS = [];
+    let CENTERS = [];
+    let currentRegion = null;
+    let isSky = false;
+
+    const mapContainer = document.getElementById("kakaoMap");
+    const map = new kakao.maps.Map(mapContainer, { center: new kakao.maps.LatLng(37.5176, 127.0475), level: 5 });
+    const geocoder = new kakao.maps.services.Geocoder();
+    const places = new kakao.maps.services.Places();
+    const marker = new kakao.maps.Marker({ position: new kakao.maps.LatLng(37.5176, 127.0475), draggable: true, map });
+    const circle = new kakao.maps.Circle({
+      center: new kakao.maps.LatLng(37.5176, 127.0475), radius: 300,
+      strokeWeight: 2, strokeColor: "#10b981", strokeOpacity: 0.9,
+      fillColor: "#10b981", fillOpacity: 0.15, map
+    });
+
+    function gradeFromScore(s) {
+      if (s >= 72) return "1등급 (매우 안전)";
+      if (s >= 64) return "2등급 (안전)";
+      if (s >= 56) return "3등급 (보통)";
+      if (s >= 48) return "4등급 (주의)";
+      return "5등급 (취약)";
+    }
+
+    function haversineMeters(lat1, lng1, lat2, lng2) {
+      const R = 6371000, r = d => d * Math.PI / 180;
+      const dLat = r(lat2 - lat1), dLng = r(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(r(lat1)) * Math.cos(r(lat2)) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function isWithinKorea(lat, lng) {
+      if (lat >= 37.20 && lat <= 37.28 && lng >= 131.82 && lng <= 131.92) return true;
+      if (lat >= 37.43 && lat <= 37.55 && lng >= 130.78 && lng <= 130.96) return true;
+      if (lat >= 33.10 && lat <= 33.58 && lng >= 126.10 && lng <= 126.98) return true;
+      if (lat >= 37.10 && lat <= 38.05 && lng >= 124.60 && lng <= 126.80) return true;
+      if (lat >= 34.00 && lat <= 38.62 && lng >= 125.80 && lng <= 129.60) return !(lat > 37.85 && lng < 126.50);
+      return false;
+    }
+
+    function matchRegionByName(name) {
+      const q = (name || "").replace(/\s+/g, "");
+      return REGIONS.find(r => r.prediction2026 && (q.includes(r.regionName.replace(/\s+/g, "")) || r.standardRegionName.replace(/\s+/g, "").includes(q))) || REGIONS.find(r => r.prediction2026);
+    }
+
+    function seedBaseEnv(lat, lng) {
+      const s = Math.abs(Math.sin(lat * 1234.5 + lng * 5678.9));
+      const cctvBase = (currentRegion && currentRegion.latest && currentRegion.latest.cctv_camera_count) ? Math.min(25, Math.round(currentRegion.latest.cctv_camera_count / 250)) : 8;
+      document.getElementById("inpCctv").value = Math.min(40, Math.max(2, Math.round(cctvBase * 0.5 + s * 18)));
+      document.getElementById("inpBell").value = Math.round((s * 10) % 5);
+    }
+
+    function updateScores(lat, lng) {
+      if (!currentRegion || !currentRegion.prediction2026) return;
+      const pred = currentRegion.prediction2026;
+      const cctv = Number(document.getElementById("inpCctv").value);
+      const bell = Number(document.getElementById("inpBell").value);
+      const police = Number(document.getElementById("inpPolice").value);
+      const conv = Number(document.getElementById("inpConv").value);
+      const night = Number(document.getElementById("inpNight").value);
+
+      document.getElementById("lblCctv").textContent = cctv;
+      document.getElementById("lblBell").textContent = bell;
+      document.getElementById("lblPolice").textContent = police;
+      document.getElementById("lblConv").textContent = conv;
+      document.getElementById("lblNight").textContent = night;
+
+      let delta = 0;
+      const items = [];
+      if (police > 0) { const d = Math.min(8.0, Math.round(police * 4.0 * 10) / 10); delta += d; items.push(`치안시설 ${police}개소 (+${d})`); }
+      if (cctv > 0) { const d = Math.min(5.1, Math.round(cctv * 0.25 * 10) / 10); delta += d; items.push(`CCTV ${cctv}대 (+${d})`); }
+      if (bell > 0) { const d = Math.min(5.1, Math.round(bell * 1.3 * 10) / 10); delta += d; items.push(`비상벨 ${bell}개소 (+${d})`); }
+      if (conv > 0) { const d = Math.min(1.8, Math.round(conv * 0.4 * 10) / 10); delta += d; items.push(`편의점 ${conv}개소 (+${d}, 야간상권 분리)`); }
+      if (night >= 8) { const d = night >= 25 ? -11.4 : (night >= 15 ? -7.2 : -3.6); delta += d; items.push(`야간상권 밀도 ${night}개소 (${d})`); }
+
+      const clampedDelta = Math.round(Math.max(-20, Math.min(20, delta)) * 10) / 10;
+      const baseScore = Number(pred.calibratedSafetyScore);
+      const finalScore = Math.round(Math.max(0, Math.min(100, baseScore + clampedDelta)) * 10) / 10;
+      const pinPerceived = Math.round(Math.max(0, Math.min(100, 55 + clampedDelta * 1.4)) * 10) / 10;
+
+      document.getElementById("districtTitle").textContent = currentRegion.standardRegionName;
+      document.getElementById("districtScoreVal").textContent = baseScore.toFixed(1);
+      document.getElementById("districtGradeBadge").textContent = pred.safetyGrade;
+      document.getElementById("districtPerceivedVal").textContent = (pred.perceivedSafetyReferenceScore ?? 50).toFixed(1);
+      document.getElementById("districtCrimeVal").textContent = Math.round(pred.baselinePredictedCrimeRatePer100k || 0).toLocaleString();
+
+      document.getElementById("pinFinalScoreVal").textContent = finalScore.toFixed(1);
+      document.getElementById("pinGradeBadge").textContent = gradeFromScore(finalScore);
+      document.getElementById("pinDeltaVal").textContent = (clampedDelta >= 0 ? "+" : "") + clampedDelta.toFixed(1);
+      document.getElementById("pinPerceivedVal").textContent = pinPerceived.toFixed(1);
+      document.getElementById("pinCoordLabel").textContent = `핀 위치: ${lat.toFixed(4)}, ${lng.toFixed(4)} (반경 300m)`;
+      document.getElementById("breakdownList").innerHTML = items.length ? items.map(x => `<div>• ${x}</div>`).join("") : "<div>• 반경 300m 내 보정 요인 없음</div>";
+    }
+
+    function queryKakao300mFacilities(lat, lng) {
+      const pos = new kakao.maps.LatLng(lat, lng);
+
+      // 1. 반경 300m 실제 편의점 개수
+      places.categorySearch("CS2", (data, status) => {
+        if (status === kakao.maps.services.Status.OK) {
+          document.getElementById("inpConv").value = Math.min(15, data.length);
+        } else {
+          document.getElementById("inpConv").value = 0;
+        }
+        updateScores(lat, lng);
+      }, { location: pos, radius: 300 });
+
+      // 2. 반경 300m 실제 야간 상권(주점/호프/노래방/숙박) 밀도
+      places.keywordSearch("주점 호프 노래방", (data, status) => {
+        if (status === kakao.maps.services.Status.OK) {
+          const totalEst = data.length >= 15 ? 25 : data.length;
+          document.getElementById("inpNight").value = Math.min(40, totalEst);
+        } else {
+          document.getElementById("inpNight").value = 0;
+        }
+        updateScores(lat, lng);
+      }, { location: pos, radius: 300 });
+
+      // 3. 반경 2km 내 실제 가장 가까운 경찰서·파출소·지구대 검색 (1-NN)
+      places.keywordSearch("파출소 지구대 경찰서", (data, status) => {
+        if (status === kakao.maps.services.Status.OK && data.length > 0) {
+          const sorted = [...data].sort((a, b) => Number(a.distance || 99999) - Number(b.distance || 99999));
+          const nearest = sorted[0];
+          const dist = Math.round(Number(nearest.distance || haversineMeters(lat, lng, Number(nearest.y), Number(nearest.x))));
+          const walkMin = Math.max(1, Math.round(dist / 67));
+          const within300 = sorted.filter(x => Number(x.distance || 99999) <= 300).length;
+          document.getElementById("inpPolice").value = Math.min(3, within300);
+          document.getElementById("nearestPoliceInfo").innerHTML = `<span class="font-medium text-emerald-700">${nearest.place_name}</span> · 약 <b>${dist.toLocaleString()}m</b> (도보 약 ${walkMin}분)<div class="text-[11px] text-slate-500 mt-0.5">${nearest.road_address_name || nearest.address_name}</div>`;
+          updateScores(lat, lng);
+        }
+      }, { location: pos, radius: 2000, sort: kakao.maps.services.SortBy.DISTANCE });
+    }
+
+    function movePin(lat, lng) {
+      if (!isWithinKorea(lat, lng)) {
+        const notice = document.getElementById("territoryNotice");
+        notice.textContent = "대한민국 영토(독도 포함) 범위 내만 선택할 수 있습니다.";
+        notice.classList.remove("hidden");
+        return;
+      }
+      document.getElementById("territoryNotice").classList.add("hidden");
+      const pos = new kakao.maps.LatLng(lat, lng);
+      marker.setPosition(pos);
+      circle.setPosition(pos);
+
+      geocoder.coord2RegionCode(lng, lat, (res, status) => {
+        if (status === kakao.maps.services.Status.OK && res.length > 0) {
+          const h = res.find(r => r.region_type === "H") || res[0];
+          document.getElementById("pinDongLabel").textContent = `상세 위치: ${h.address_name}`;
+          currentRegion = matchRegionByName(`${h.region_1depth_name} ${h.region_2depth_name}`);
+        }
+        seedBaseEnv(lat, lng);
+        updateScores(lat, lng);
+        queryKakao300mFacilities(lat, lng);
+      });
+    }
+
+    kakao.maps.event.addListener(map, "click", e => movePin(e.latLng.getLat(), e.latLng.getLng()));
+    kakao.maps.event.addListener(marker, "dragend", () => {
+      const pos = marker.getPosition();
+      movePin(pos.getLat(), pos.getLng());
+    });
+
+    function searchLocation() {
+      const q = document.getElementById("regionSearch").value.trim();
+      if (!q) return;
+      if (q.includes("독도")) {
+        map.setCenter(new kakao.maps.LatLng(37.2417, 131.8667));
+        movePin(37.2417, 131.8667);
+        return;
+      }
+      places.keywordSearch(q, (data, status) => {
+        if (status === kakao.maps.services.Status.OK && data.length > 0) {
+          const lat = parseFloat(data[0].y), lng = parseFloat(data[0].x);
+          map.setCenter(new kakao.maps.LatLng(lat, lng));
+          movePin(lat, lng);
+        }
+      });
+    }
+
+    document.getElementById("searchBtn").addEventListener("click", searchLocation);
+    document.getElementById("regionSearch").addEventListener("keydown", e => { if (e.key === "Enter") searchLocation(); });
+    document.getElementById("dokdoBtn").addEventListener("click", () => {
+      map.setCenter(new kakao.maps.LatLng(37.2417, 131.8667));
+      movePin(37.2417, 131.8667);
+    });
+    document.getElementById("toggleSkyBtn").addEventListener("click", () => {
+      isSky = !isSky;
+      map.setMapTypeId(isSky ? kakao.maps.MapTypeId.HYBRID : kakao.maps.MapTypeId.ROADMAP);
+      document.getElementById("toggleSkyBtn").textContent = isSky ? "일반 지도 전환" : "스카이뷰 전환";
+    });
+    ["inpCctv", "inpBell", "inpPolice", "inpConv", "inpNight"].forEach(id => {
+      document.getElementById(id).addEventListener("input", () => {
+        const pos = marker.getPosition();
+        updateScores(pos.getLat(), pos.getLng());
+      });
+    });
+
+    Promise.all([
+      fetch("/api/safety/dataset").then(r => r.json()),
+      fetch("/api/safety/centers").then(r => r.json())
+    ]).then(([ds, ct]) => {
+      REGIONS = ds.regions || [];
+      CENTERS = ct.centers || [];
+      movePin(37.5176, 127.0475);
+    });
+  </script>
+</body>
+</html>

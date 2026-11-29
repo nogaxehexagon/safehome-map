@@ -1,0 +1,2600 @@
+{
+  "data": {
+    "source": "safety_region_year_enriched_model_ready.csv",
+    "rows": 585,
+    "features": [
+      "crime_rate_per_100k",
+      "serious_crime_rate_per_100k",
+      "violent_crime_rate_per_100k",
+      "theft_rate_per_100k",
+      "resident_population",
+      "business_total_count_lag1",
+      "convenience_store_count_lag1",
+      "bar_count_lag1",
+      "karaoke_count_lag1",
+      "entertainment_business_count_lag1",
+      "lodging_business_count_lag1",
+      "night_business_count_lag1"
+    ],
+    "log_transformed_features": [
+      "bar_count_lag1",
+      "business_total_count_lag1",
+      "convenience_store_count_lag1",
+      "entertainment_business_count_lag1",
+      "karaoke_count_lag1",
+      "lodging_business_count_lag1",
+      "night_business_count_lag1",
+      "resident_population"
+    ],
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "population_2021_reference": "2021-12-31",
+    "current_snapshot_features_excluded": true
+  },
+  "validation": {
+    "method": "rolling time split",
+    "validation_years": [
+      2022,
+      2023,
+      2024
+    ],
+    "target": "next_year_crime_rate_per_100k",
+    "candidates_evaluated": 75
+  },
+  "selected_model": "ElasticNet_alpha_0.5_l1_0.7",
+  "selected_model_result": {
+    "name": "ElasticNet_alpha_0.5_l1_0.7",
+    "overall": {
+      "mae": 348.84305669255815,
+      "rmse": 584.4165701178148,
+      "n": 510
+    },
+    "per_year": [
+      {
+        "mae": 317.13099698032613,
+        "rmse": 461.2242209855705,
+        "n": 70,
+        "validation_year": 2022
+      },
+      {
+        "mae": 394.90529294058786,
+        "rmse": 700.29777438051,
+        "n": 213,
+        "validation_year": 2023
+      },
+      {
+        "mae": 315.4007124591924,
+        "rmse": 491.50058388995933,
+        "n": 227,
+        "validation_year": 2024
+      }
+    ]
+  },
+  "ranked_models": [
+    {
+      "name": "PCA_3_Ridge_10",
+      "rolling_mae": 347.54260673372465,
+      "rolling_rmse": 548.6349309928254
+    },
+    {
+      "name": "PCA_3_Ridge_1",
+      "rolling_mae": 348.16899491703583,
+      "rolling_rmse": 549.7073389123941
+    },
+    {
+      "name": "ElasticNet_alpha_0.5_l1_0.7",
+      "rolling_mae": 348.84305669255815,
+      "rolling_rmse": 584.4165701178148
+    },
+    {
+      "name": "ElasticNet_alpha_1_l1_0.9",
+      "rolling_mae": 349.8793721146907,
+      "rolling_rmse": 595.0961289480343
+    },
+    {
+      "name": "ElasticNet_alpha_0.5_l1_0.5",
+      "rolling_mae": 350.0963736231724,
+      "rolling_rmse": 581.2279203903616
+    },
+    {
+      "name": "PCA_5_Ridge_10",
+      "rolling_mae": 350.1986587658499,
+      "rolling_rmse": 552.6347344781251
+    },
+    {
+      "name": "ElasticNet_alpha_0.1_l1_0.1",
+      "rolling_mae": 351.05590886207864,
+      "rolling_rmse": 599.7941197850737
+    },
+    {
+      "name": "ElasticNet_alpha_1_l1_0.7",
+      "rolling_mae": 351.4609573074304,
+      "rolling_rmse": 583.7804476483958
+    },
+    {
+      "name": "PCA_5_Ridge_1",
+      "rolling_mae": 351.62132250616884,
+      "rolling_rmse": 555.3633961450349
+    },
+    {
+      "name": "HuberRobust_alpha_10",
+      "rolling_mae": 352.2340212092207,
+      "rolling_rmse": 603.6893794571611
+    },
+    {
+      "name": "ElasticNet_alpha_0.1_l1_0.3",
+      "rolling_mae": 352.23919835445184,
+      "rolling_rmse": 611.0441154700134
+    },
+    {
+      "name": "ElasticNet_alpha_0.5_l1_0.3",
+      "rolling_mae": 353.35140741732306,
+      "rolling_rmse": 587.9023617689854
+    },
+    {
+      "name": "ElasticNet_alpha_0.5_l1_0.9",
+      "rolling_mae": 353.6864752192448,
+      "rolling_rmse": 629.0758777828038
+    },
+    {
+      "name": "ElasticNet_alpha_0.1_l1_0.5",
+      "rolling_mae": 354.14264817732413,
+      "rolling_rmse": 629.673054161572
+    },
+    {
+      "name": "ElasticNet_alpha_0.05_l1_0.1",
+      "rolling_mae": 354.8618773861845,
+      "rolling_rmse": 636.3490374936765
+    },
+    {
+      "name": "HuberRobust_alpha_50",
+      "rolling_mae": 354.91997343774,
+      "rolling_rmse": 573.1011997497462
+    },
+    {
+      "name": "Ridge_alpha_25",
+      "rolling_mae": 355.0761798849373,
+      "rolling_rmse": 578.8279676666971
+    },
+    {
+      "name": "ElasticNet_alpha_0.05_l1_0.3",
+      "rolling_mae": 356.63423385665794,
+      "rolling_rmse": 653.3221360371332
+    },
+    {
+      "name": "ElasticNet_alpha_0.5_l1_0.1",
+      "rolling_mae": 357.5793369257766,
+      "rolling_rmse": 599.3643085313304
+    },
+    {
+      "name": "Ridge_alpha_10",
+      "rolling_mae": 357.7055745525394,
+      "rolling_rmse": 613.3791744269482
+    },
+    {
+      "name": "ElasticNet_alpha_0.1_l1_0.7",
+      "rolling_mae": 357.7279801203655,
+      "rolling_rmse": 664.3168607898729
+    },
+    {
+      "name": "ElasticNet_alpha_0.05_l1_0.5",
+      "rolling_mae": 359.3060139613532,
+      "rolling_rmse": 678.0197798296308
+    },
+    {
+      "name": "PCA_8_Ridge_10",
+      "rolling_mae": 359.39990423899917,
+      "rolling_rmse": 562.9552145089948
+    },
+    {
+      "name": "Ridge_alpha_50",
+      "rolling_mae": 359.66043948321067,
+      "rolling_rmse": 580.0432700311864
+    },
+    {
+      "name": "ElasticNet_alpha_5_l1_0.9",
+      "rolling_mae": 359.9383532475607,
+      "rolling_rmse": 607.5792828012377
+    },
+    {
+      "name": "ElasticNet_alpha_1_l1_0.5",
+      "rolling_mae": 360.09401829945455,
+      "rolling_rmse": 606.3851531559683
+    },
+    {
+      "name": "Ridge_alpha_5",
+      "rolling_mae": 362.3208620424143,
+      "rolling_rmse": 657.4896183497247
+    },
+    {
+      "name": "ElasticNet_alpha_0.05_l1_0.7",
+      "rolling_mae": 364.25369878341604,
+      "rolling_rmse": 716.6826346741489
+    },
+    {
+      "name": "ElasticNet_alpha_0.1_l1_0.9",
+      "rolling_mae": 367.6928404065958,
+      "rolling_rmse": 745.0952695563644
+    },
+    {
+      "name": "HuberRobust_alpha_1",
+      "rolling_mae": 368.24272653210215,
+      "rolling_rmse": 761.0179403132829
+    },
+    {
+      "name": "ElasticNet_alpha_0.01_l1_0.1",
+      "rolling_mae": 368.88705998983954,
+      "rolling_rmse": 752.3706238178579
+    },
+    {
+      "name": "PCA_8_Ridge_1",
+      "rolling_mae": 369.79237536344453,
+      "rolling_rmse": 577.3353358997161
+    },
+    {
+      "name": "ElasticNet_alpha_0.01_l1_0.3",
+      "rolling_mae": 370.84612771595556,
+      "rolling_rmse": 767.5577638387747
+    },
+    {
+      "name": "ElasticNet_alpha_1_l1_0.3",
+      "rolling_mae": 372.428599753533,
+      "rolling_rmse": 638.9577818003618
+    },
+    {
+      "name": "Ridge_alpha_1",
+      "rolling_mae": 372.8584882514857,
+      "rolling_rmse": 769.8874534768115
+    },
+    {
+      "name": "ElasticNet_alpha_0.05_l1_0.9",
+      "rolling_mae": 372.926634339349,
+      "rolling_rmse": 784.8094364963076
+    },
+    {
+      "name": "ElasticNet_alpha_0.01_l1_0.5",
+      "rolling_mae": 373.09823689918926,
+      "rolling_rmse": 785.0709467776318
+    },
+    {
+      "name": "ElasticNet_alpha_0.01_l1_0.7",
+      "rolling_mae": 375.75048389673833,
+      "rolling_rmse": 805.5676284405923
+    },
+    {
+      "name": "ElasticNet_alpha_0.01_l1_0.9",
+      "rolling_mae": 378.8830916440742,
+      "rolling_rmse": 830.1891048137052
+    },
+    {
+      "name": "ElasticNet_alpha_0.001_l1_0.1",
+      "rolling_mae": 379.10843580899575,
+      "rolling_rmse": 831.6754273472264
+    },
+    {
+      "name": "Ridge_alpha_100",
+      "rolling_mae": 379.33340103930004,
+      "rolling_rmse": 627.8758095310319
+    },
+    {
+      "name": "ElasticNet_alpha_0.001_l1_0.3",
+      "rolling_mae": 379.47419496092465,
+      "rolling_rmse": 834.482914586145
+    },
+    {
+      "name": "Ridge_alpha_0.1",
+      "rolling_mae": 379.6864691156802,
+      "rolling_rmse": 834.7799364795985
+    },
+    {
+      "name": "ElasticNet_alpha_0.001_l1_0.5",
+      "rolling_mae": 379.84869215048815,
+      "rolling_rmse": 837.3651052435498
+    },
+    {
+      "name": "ElasticNet_alpha_0.001_l1_0.7",
+      "rolling_mae": 380.2293313629072,
+      "rolling_rmse": 840.3279399661745
+    },
+    {
+      "name": "ElasticNet_alpha_0.001_l1_0.9",
+      "rolling_mae": 380.61666541633,
+      "rolling_rmse": 843.3794488391487
+    },
+    {
+      "name": "Ridge_alpha_0.01",
+      "rolling_mae": 380.70405561203484,
+      "rolling_rmse": 843.8962867676335
+    },
+    {
+      "name": "GradBoost_n150_lr0.03_d2",
+      "rolling_mae": 386.44412325722146,
+      "rolling_rmse": 786.5442835277946
+    },
+    {
+      "name": "GradBoost_n100_lr0.05_d2",
+      "rolling_mae": 388.54471614849354,
+      "rolling_rmse": 779.4295751543542
+    },
+    {
+      "name": "ElasticNet_alpha_1_l1_0.1",
+      "rolling_mae": 388.86694053397855,
+      "rolling_rmse": 675.9846695396126
+    },
+    {
+      "name": "GradBoost_n150_lr0.05_d2",
+      "rolling_mae": 391.64518247454885,
+      "rolling_rmse": 772.6146772326647
+    },
+    {
+      "name": "GradBoost_n150_lr0.05_d3",
+      "rolling_mae": 395.0838114122554,
+      "rolling_rmse": 784.302121023085
+    },
+    {
+      "name": "GradBoost_n150_lr0.03_d3",
+      "rolling_mae": 395.3154881398172,
+      "rolling_rmse": 803.7969668013936
+    },
+    {
+      "name": "GradBoost_n100_lr0.05_d3",
+      "rolling_mae": 395.641557762273,
+      "rolling_rmse": 801.1508954100827
+    },
+    {
+      "name": "HuberRobust_alpha_100",
+      "rolling_mae": 399.02050894649057,
+      "rolling_rmse": 687.612788341855
+    },
+    {
+      "name": "GradBoost_n100_lr0.03_d3",
+      "rolling_mae": 400.98727194667384,
+      "rolling_rmse": 837.1495059021471
+    },
+    {
+      "name": "BaggedTrees_n25_d4",
+      "rolling_mae": 401.01343306737436,
+      "rolling_rmse": 898.9137305152504
+    },
+    {
+      "name": "BaggedTrees_n50_d4",
+      "rolling_mae": 402.5652757866946,
+      "rolling_rmse": 904.2164478622111
+    },
+    {
+      "name": "BaggedTrees_n25_d3",
+      "rolling_mae": 404.1034411503698,
+      "rolling_rmse": 902.7319075255804
+    },
+    {
+      "name": "GradBoost_n100_lr0.03_d2",
+      "rolling_mae": 404.93008259163173,
+      "rolling_rmse": 826.9024975544658
+    },
+    {
+      "name": "KNN_k5",
+      "rolling_mae": 405.5267970086454,
+      "rolling_rmse": 624.2689087669537
+    },
+    {
+      "name": "BaggedTrees_n50_d3",
+      "rolling_mae": 406.27791338222164,
+      "rolling_rmse": 907.773400369497
+    },
+    {
+      "name": "GradBoost_n50_lr0.05_d3",
+      "rolling_mae": 411.4149501954765,
+      "rolling_rmse": 864.7258553453672
+    },
+    {
+      "name": "KNN_k10",
+      "rolling_mae": 415.99341185964676,
+      "rolling_rmse": 685.3711855329175
+    },
+    {
+      "name": "KNN_k3",
+      "rolling_mae": 422.56651000818204,
+      "rolling_rmse": 638.044234705601
+    },
+    {
+      "name": "GradBoost_n50_lr0.05_d2",
+      "rolling_mae": 427.3778352842722,
+      "rolling_rmse": 858.667143242632
+    },
+    {
+      "name": "ElasticNet_alpha_5_l1_0.7",
+      "rolling_mae": 440.3571130311577,
+      "rolling_rmse": 793.8730450967225
+    },
+    {
+      "name": "KNN_k15",
+      "rolling_mae": 453.87162257538415,
+      "rolling_rmse": 783.4127305907791
+    },
+    {
+      "name": "GradBoost_n50_lr0.03_d3",
+      "rolling_mae": 485.5310198659145,
+      "rolling_rmse": 1002.7708065976598
+    },
+    {
+      "name": "GradBoost_n50_lr0.03_d2",
+      "rolling_mae": 521.045768332041,
+      "rolling_rmse": 1017.3660588407402
+    },
+    {
+      "name": "ElasticNet_alpha_5_l1_0.5",
+      "rolling_mae": 521.431276901939,
+      "rolling_rmse": 965.7742520697002
+    },
+    {
+      "name": "Ridge_alpha_500",
+      "rolling_mae": 550.4254653699936,
+      "rolling_rmse": 1053.5247397354524
+    },
+    {
+      "name": "ElasticNet_alpha_5_l1_0.3",
+      "rolling_mae": 590.1110755247529,
+      "rolling_rmse": 1101.9844450837613
+    },
+    {
+      "name": "ElasticNet_alpha_5_l1_0.1",
+      "rolling_mae": 646.8171825843667,
+      "rolling_rmse": 1209.8803120000018
+    },
+    {
+      "name": "Ridge_alpha_1000",
+      "rolling_mae": 686.5760047086334,
+      "rolling_rmse": 1325.9962397463719
+    }
+  ],
+  "all_results": {
+    "Ridge_alpha_0.01": {
+      "name": "Ridge_alpha_0.01",
+      "overall": {
+        "mae": 380.70405561203484,
+        "rmse": 843.8962867676335,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 283.5304685225798,
+          "rmse": 422.65646428698557,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 447.02058179991894,
+          "rmse": 1175.2393032498658,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 348.44295877609886,
+          "rmse": 498.9171813480996,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "Ridge_alpha_0.1": {
+      "name": "Ridge_alpha_0.1",
+      "overall": {
+        "mae": 379.6864691156802,
+        "rmse": 834.7799364795985,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 283.17822500491235,
+          "rmse": 422.8343725225678,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 445.02689555014496,
+          "rmse": 1159.6669384549339,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 348.1361002047233,
+          "rmse": 498.60547910836715,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "Ridge_alpha_1": {
+      "name": "Ridge_alpha_1",
+      "overall": {
+        "mae": 372.8584882514857,
+        "rmse": 769.8874534768115,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 283.5496777144287,
+          "rmse": 430.69803348807216,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 431.6224904146476,
+          "rmse": 1047.0668258479186,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 345.25885951510026,
+          "rmse": 495.7228200383923,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "Ridge_alpha_5": {
+      "name": "Ridge_alpha_5",
+      "overall": {
+        "mae": 362.3208620424143,
+        "rmse": 657.4896183497247,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 303.31776497457764,
+          "rmse": 451.18468980856886,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 409.4270446843653,
+          "rmse": 845.9059585000468,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 336.3146941658197,
+          "rmse": 486.8575567839385,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "Ridge_alpha_10": {
+      "name": "Ridge_alpha_10",
+      "overall": {
+        "mae": 357.7055745525394,
+        "rmse": 613.3791744269482,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 315.19237795825694,
+          "rmse": 459.7093949893261,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 401.8331249195692,
+          "rmse": 764.503553913707,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 329.4093434222418,
+          "rmse": 481.34752251541806,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "Ridge_alpha_25": {
+      "name": "Ridge_alpha_25",
+      "overall": {
+        "mae": 355.0761798849373,
+        "rmse": 578.8279676666971,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 346.61727041858944,
+          "rmse": 487.4406919666944,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 394.45528279069237,
+          "rmse": 692.3053311417925,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 320.73421840352097,
+          "rmse": 479.3138231895772,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "Ridge_alpha_50": {
+      "name": "Ridge_alpha_50",
+      "overall": {
+        "mae": 359.66043948321067,
+        "rmse": 580.0432700311864,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 395.86497621158344,
+          "rmse": 573.1241367982017,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 394.48597090729066,
+          "rmse": 665.0719209870844,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 315.8183436051706,
+          "rmse": 489.45852296442746,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "Ridge_alpha_100": {
+      "name": "Ridge_alpha_100",
+      "overall": {
+        "mae": 379.33340103930004,
+        "rmse": 627.8758095310319,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 519.5870466213836,
+          "rmse": 788.7400560729194,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 402.2178700904346,
+          "rmse": 672.1646396870855,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 314.6102860673287,
+          "rmse": 519.5474377189981,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "Ridge_alpha_500": {
+      "name": "Ridge_alpha_500",
+      "overall": {
+        "mae": 550.4254653699936,
+        "rmse": 1053.5247397354524,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 1018.5705544649069,
+          "rmse": 1737.6252654325335,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 569.3674221708714,
+          "rmse": 1007.871624482346,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 388.28981323241226,
+          "rmse": 780.646724261635,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "Ridge_alpha_1000": {
+      "name": "Ridge_alpha_1000",
+      "overall": {
+        "mae": 686.5760047086334,
+        "rmse": 1325.9962397463719,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 1217.8949656204559,
+          "rmse": 2121.86262227937,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 717.8812347285738,
+          "rmse": 1275.9269432669676,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 493.3586423382599,
+          "rmse": 1017.0199790789982,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.001_l1_0.1": {
+      "name": "ElasticNet_alpha_0.001_l1_0.1",
+      "overall": {
+        "mae": 379.10843580899575,
+        "rmse": 831.6754273472264,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 283.3250637513712,
+          "rmse": 422.71368173920496,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 444.390235136616,
+          "rmse": 1154.6736613861954,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 347.3895494092186,
+          "rmse": 497.85437923830654,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.001_l1_0.3": {
+      "name": "ElasticNet_alpha_0.001_l1_0.3",
+      "overall": {
+        "mae": 379.47419496092465,
+        "rmse": 834.482914586145,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 283.3859912518345,
+          "rmse": 422.6746737384357,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 444.99274386428385,
+          "rmse": 1159.4092564066775,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 347.6271612306198,
+          "rmse": 498.09222227767185,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.001_l1_0.5": {
+      "name": "ElasticNet_alpha_0.001_l1_0.5",
+      "overall": {
+        "mae": 379.84869215048815,
+        "rmse": 837.3651052435498,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 283.44164609941356,
+          "rmse": 422.64968574057553,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 445.61611688720615,
+          "rmse": 1164.2674667672713,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 347.8664531842076,
+          "rmse": 498.33281333365414,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.001_l1_0.7": {
+      "name": "ElasticNet_alpha_0.001_l1_0.7",
+      "overall": {
+        "mae": 380.2293313629072,
+        "rmse": 840.3279399661745,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 283.4905927196798,
+          "rmse": 422.641908944138,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 446.2545851663913,
+          "rmse": 1169.257910343218,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 348.10744874125004,
+          "rmse": 498.57619310572875,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.001_l1_0.9": {
+      "name": "ElasticNet_alpha_0.001_l1_0.9",
+      "overall": {
+        "mae": 380.61666541633,
+        "rmse": 843.3794488391487,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 283.5321686488196,
+          "rmse": 422.6559739159968,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 446.90968107094017,
+          "rmse": 1174.3936099401315,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 348.3501563383291,
+          "rmse": 498.8223862290859,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.01_l1_0.1": {
+      "name": "ElasticNet_alpha_0.01_l1_0.1",
+      "overall": {
+        "mae": 368.88705998983954,
+        "rmse": 752.3706238178579,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 282.2144180215808,
+          "rmse": 427.60602167140945,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 428.38767648248216,
+          "rmse": 1019.4380759103167,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 339.7833314649286,
+          "rmse": 490.1272407968684,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.01_l1_0.3": {
+      "name": "ElasticNet_alpha_0.01_l1_0.3",
+      "overall": {
+        "mae": 370.84612771595556,
+        "rmse": 767.5577638387747,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 282.04484495987765,
+          "rmse": 426.16650523516836,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 431.4344843435549,
+          "rmse": 1045.5942921307997,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 341.3781534042675,
+          "rmse": 491.71414663444807,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.01_l1_0.5": {
+      "name": "ElasticNet_alpha_0.01_l1_0.5",
+      "overall": {
+        "mae": 373.09823689918926,
+        "rmse": 785.0709467776318,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 281.8583995849835,
+          "rmse": 424.78591864640464,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 435.0416721160534,
+          "rmse": 1075.5919004427358,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 343.11073430360494,
+          "rmse": 493.48747179046336,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.01_l1_0.7": {
+      "name": "ElasticNet_alpha_0.01_l1_0.7",
+      "overall": {
+        "mae": 375.75048389673833,
+        "rmse": 805.5676284405923,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 282.49941718060944,
+          "rmse": 423.5567756862631,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 439.154649660831,
+          "rmse": 1110.5016599305218,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 345.01254276183636,
+          "rmse": 495.47023702107066,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.01_l1_0.9": {
+      "name": "ElasticNet_alpha_0.01_l1_0.9",
+      "overall": {
+        "mae": 378.8830916440742,
+        "rmse": 830.1891048137052,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 283.2373907795253,
+          "rmse": 422.69119958897375,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 444.05242566282914,
+          "rmse": 1152.1886291650792,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 347.227280694839,
+          "rmse": 497.68908761231114,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.05_l1_0.1": {
+      "name": "ElasticNet_alpha_0.05_l1_0.1",
+      "overall": {
+        "mae": 354.8618773861845,
+        "rmse": 636.3490374936765,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 296.38941939060345,
+          "rmse": 445.95307768362653,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 406.31272650584896,
+          "rmse": 812.2903164335469,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 324.6153628364144,
+          "rmse": 478.8824431517755,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.05_l1_0.3": {
+      "name": "ElasticNet_alpha_0.05_l1_0.3",
+      "overall": {
+        "mae": 356.63423385665794,
+        "rmse": 653.3221360371332,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 292.38247775402584,
+          "rmse": 442.4259112877647,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 409.22968206961633,
+          "rmse": 843.9289379506413,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 327.0958746400242,
+          "rmse": 479.9015024755406,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.05_l1_0.5": {
+      "name": "ElasticNet_alpha_0.05_l1_0.5",
+      "overall": {
+        "mae": 359.3060139613532,
+        "rmse": 678.0197798296308,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 288.29890189021285,
+          "rmse": 437.7977414375691,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 413.3949711444349,
+          "rmse": 888.8287540349147,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 330.4494058775797,
+          "rmse": 482.11315673274305,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.05_l1_0.7": {
+      "name": "ElasticNet_alpha_0.05_l1_0.7",
+      "overall": {
+        "mae": 364.25369878341604,
+        "rmse": 716.6826346741489,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 284.0306216669689,
+          "rmse": 431.74168561372267,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 421.1975835520385,
+          "rmse": 957.4227938965234,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 335.56016549017687,
+          "rmse": 486.18372307947817,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.05_l1_0.9": {
+      "name": "ElasticNet_alpha_0.05_l1_0.9",
+      "overall": {
+        "mae": 372.926634339349,
+        "rmse": 784.8094364963076,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 281.68564090481107,
+          "rmse": 424.6210862654279,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 434.85365899571394,
+          "rmse": 1075.2408679021457,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 342.95488671208864,
+          "rmse": 493.314452469164,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.1_l1_0.1": {
+      "name": "ElasticNet_alpha_0.1_l1_0.1",
+      "overall": {
+        "mae": 351.05590886207864,
+        "rmse": 599.7941197850737,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 308.48005100297485,
+          "rmse": 454.84000476259916,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 399.4938399901116,
+          "rmse": 739.2020232867583,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 318.7344582888022,
+          "rmse": 481.39427354272755,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.1_l1_0.3": {
+      "name": "ElasticNet_alpha_0.1_l1_0.3",
+      "overall": {
+        "mae": 352.23919835445184,
+        "rmse": 611.0441154700134,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 304.1556514143427,
+          "rmse": 451.76373431148994,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 401.662056024348,
+          "rmse": 762.9428804842561,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 320.6919719320721,
+          "rmse": 479.3141205557258,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.1_l1_0.5": {
+      "name": "ElasticNet_alpha_0.1_l1_0.5",
+      "overall": {
+        "mae": 354.14264817732413,
+        "rmse": 629.673054161572,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 298.1782005669967,
+          "rmse": 447.3336535463473,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 405.03089979100844,
+          "rmse": 799.6317838045559,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 323.6506382170076,
+          "rmse": 478.64944217614703,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.1_l1_0.7": {
+      "name": "ElasticNet_alpha_0.1_l1_0.7",
+      "overall": {
+        "mae": 357.7279801203655,
+        "rmse": 664.3168607898729,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 290.1178969441446,
+          "rmse": 440.1737472180733,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 411.014690544826,
+          "rmse": 864.1148130612002,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 328.5765990715785,
+          "rmse": 480.74373537406973,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.1_l1_0.9": {
+      "name": "ElasticNet_alpha_0.1_l1_0.9",
+      "overall": {
+        "mae": 367.6928404065958,
+        "rmse": 745.0952695563644,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 282.0956786999247,
+          "rmse": 428.0314412287166,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 426.6888814002938,
+          "rmse": 1007.0429353265581,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 338.7309222912183,
+          "rmse": 489.08585979132187,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.5_l1_0.1": {
+      "name": "ElasticNet_alpha_0.5_l1_0.1",
+      "overall": {
+        "mae": 357.5793369257766,
+        "rmse": 599.3643085313304,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 364.414500251888,
+          "rmse": 512.9270649909442,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 395.928243414188,
+          "rmse": 662.354797218426,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 319.48780161802586,
+          "rmse": 560.6341392545933,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.5_l1_0.3": {
+      "name": "ElasticNet_alpha_0.5_l1_0.3",
+      "overall": {
+        "mae": 353.35140741732306,
+        "rmse": 587.9023617689854,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 349.2840898818241,
+          "rmse": 490.69429554070814,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 394.47510842876994,
+          "rmse": 664.713398399432,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 316.0182087919782,
+          "rmse": 536.3585485084257,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.5_l1_0.5": {
+      "name": "ElasticNet_alpha_0.5_l1_0.5",
+      "overall": {
+        "mae": 350.0963736231724,
+        "rmse": 581.2279203903616,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 333.1895720523171,
+          "rmse": 473.4176415453553,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 393.7194458518335,
+          "rmse": 674.422316113305,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 314.37726228068357,
+          "rmse": 512.918681079009,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.5_l1_0.7": {
+      "name": "ElasticNet_alpha_0.5_l1_0.7",
+      "overall": {
+        "mae": 348.84305669255815,
+        "rmse": 584.4165701178148,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 317.13099698032613,
+          "rmse": 461.2242209855705,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 394.90529294058786,
+          "rmse": 700.29777438051,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 315.4007124591924,
+          "rmse": 491.50058388995933,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_0.5_l1_0.9": {
+      "name": "ElasticNet_alpha_0.5_l1_0.9",
+      "overall": {
+        "mae": 353.6864752192448,
+        "rmse": 629.0758777828038,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 297.8217815389749,
+          "rmse": 446.7644568065405,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 404.52432178433594,
+          "rmse": 798.8168034298274,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 323.21100050230416,
+          "rmse": 478.3259916090628,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_1_l1_0.1": {
+      "name": "ElasticNet_alpha_1_l1_0.1",
+      "overall": {
+        "mae": 388.86694053397855,
+        "rmse": 675.9846695396126,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 440.9060653796165,
+          "rmse": 647.4066610691864,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 413.03713191787716,
+          "rmse": 690.9114446381926,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 350.1401145253219,
+          "rmse": 670.4273262225374,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_1_l1_0.3": {
+      "name": "ElasticNet_alpha_1_l1_0.3",
+      "overall": {
+        "mae": 372.428599753533,
+        "rmse": 638.9577818003618,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 402.01632866373126,
+          "rmse": 583.4486268757994,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 402.6441885941672,
+          "rmse": 672.9391373891643,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 334.9525581378107,
+          "rmse": 622.38317133949,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_1_l1_0.5": {
+      "name": "ElasticNet_alpha_1_l1_0.5",
+      "overall": {
+        "mae": 360.09401829945455,
+        "rmse": 606.3851531559683,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 371.8876806269379,
+          "rmse": 525.7356316773321,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 396.76999902484465,
+          "rmse": 662.8678755079743,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 322.04318016098796,
+          "rmse": 573.2270731713828,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_1_l1_0.7": {
+      "name": "ElasticNet_alpha_1_l1_0.7",
+      "overall": {
+        "mae": 351.4609573074304,
+        "rmse": 583.7804476483958,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 341.30059431178154,
+          "rmse": 481.3666792685798,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 393.63547278882464,
+          "rmse": 668.0696451476197,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 315.02066484997863,
+          "rmse": 524.8129443630878,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_1_l1_0.9": {
+      "name": "ElasticNet_alpha_1_l1_0.9",
+      "overall": {
+        "mae": 349.8793721146907,
+        "rmse": 595.0961289480343,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 309.75266211579856,
+          "rmse": 455.3557972886273,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 397.6773126375253,
+          "rmse": 729.0128847619994,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 317.4031975268433,
+          "rmse": 482.7223542019875,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_5_l1_0.1": {
+      "name": "ElasticNet_alpha_5_l1_0.1",
+      "overall": {
+        "mae": 646.8171825843667,
+        "rmse": 1209.8803120000018,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 888.1130339623726,
+          "rmse": 1486.9232757244947,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 619.7254431753048,
+          "rmse": 1108.6772437225447,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 597.8296534992116,
+          "rmse": 1205.649762255561,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_5_l1_0.3": {
+      "name": "ElasticNet_alpha_5_l1_0.3",
+      "overall": {
+        "mae": 590.1110755247529,
+        "rmse": 1101.9844450837613,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 803.6842479049128,
+          "rmse": 1324.708298742642,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 572.4009648977707,
+          "rmse": 1013.8685886537545,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 540.8693640575106,
+          "rmse": 1105.731810006346,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_5_l1_0.5": {
+      "name": "ElasticNet_alpha_5_l1_0.5",
+      "overall": {
+        "mae": 521.431276901939,
+        "rmse": 965.7742520697002,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 695.0469749264167,
+          "rmse": 1115.935257101462,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 516.7451774758765,
+          "rmse": 898.9884341429324,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 472.2904853426343,
+          "rmse": 976.3118669496572,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_5_l1_0.7": {
+      "name": "ElasticNet_alpha_5_l1_0.7",
+      "overall": {
+        "mae": 440.3571130311577,
+        "rmse": 793.8730450967225,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 548.1884053802563,
+          "rmse": 843.2014150554613,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 451.4539468931041,
+          "rmse": 766.2972331206889,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 396.69272502661374,
+          "rmse": 803.5557197242167,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "ElasticNet_alpha_5_l1_0.9": {
+      "name": "ElasticNet_alpha_5_l1_0.9",
+      "overall": {
+        "mae": 359.9383532475607,
+        "rmse": 607.5792828012377,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 372.14258280081157,
+          "rmse": 527.0339134606442,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 395.98302386768006,
+          "rmse": 662.9783239318701,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 322.3532831558737,
+          "rmse": 575.575602045668,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "HuberRobust_alpha_1": {
+      "name": "HuberRobust_alpha_1",
+      "overall": {
+        "mae": 368.24272653210215,
+        "rmse": 761.0179403132829,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 280.1488818993837,
+          "rmse": 428.21670604211823,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 427.9544648805751,
+          "rmse": 1037.3693229268504,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 339.37915321080504,
+          "rmse": 484.6225134941565,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "HuberRobust_alpha_10": {
+      "name": "HuberRobust_alpha_10",
+      "overall": {
+        "mae": 352.2340212092207,
+        "rmse": 603.6893794571611,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 313.2159263395888,
+          "rmse": 458.9452224368235,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 399.50379591643036,
+          "rmse": 757.1153534908831,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 319.9115746375845,
+          "rmse": 464.7203348328893,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "HuberRobust_alpha_50": {
+      "name": "HuberRobust_alpha_50",
+      "overall": {
+        "mae": 354.91997343774,
+        "rmse": 573.1011997497462,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 394.1744228094622,
+          "rmse": 573.8216041679175,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 394.2638852420221,
+          "rmse": 661.725644279382,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 305.89766211468867,
+          "rmse": 474.87229752378727,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "HuberRobust_alpha_100": {
+      "name": "HuberRobust_alpha_100",
+      "overall": {
+        "mae": 399.02050894649057,
+        "rmse": 687.612788341855,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 670.0645479993199,
+          "rmse": 1080.4593550888835,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 404.9663976184187,
+          "rmse": 674.0464871173424,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 309.8594648019146,
+          "rmse": 525.3158543268513,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "GradBoost_n50_lr0.03_d2": {
+      "name": "GradBoost_n50_lr0.03_d2",
+      "overall": {
+        "mae": 521.045768332041,
+        "rmse": 1017.3660588407402,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 759.3273213278076,
+          "rmse": 1648.4995261551617,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 510.92478642064805,
+          "rmse": 974.457015530566,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 457.06365572157,
+          "rmse": 772.2641877400915,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "GradBoost_n50_lr0.03_d3": {
+      "name": "GradBoost_n50_lr0.03_d3",
+      "overall": {
+        "mae": 485.5310198659145,
+        "rmse": 1002.7708065976598,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 749.5065940519066,
+          "rmse": 1644.7891284257175,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 473.62960164576623,
+          "rmse": 970.0287511109898,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 415.2962704732808,
+          "rmse": 736.2046021653733,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "GradBoost_n50_lr0.05_d2": {
+      "name": "GradBoost_n50_lr0.05_d2",
+      "overall": {
+        "mae": 427.3778352842722,
+        "rmse": 858.667143242632,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 721.462170161272,
+          "rmse": 1493.4053912999318,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 444.3319763723555,
+          "rmse": 852.105385410878,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 320.7825247417534,
+          "rmse": 536.15429212307,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "GradBoost_n50_lr0.05_d3": {
+      "name": "GradBoost_n50_lr0.05_d3",
+      "overall": {
+        "mae": 411.4149501954765,
+        "rmse": 864.7258553453672,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 702.8583894906557,
+          "rmse": 1490.0797955545606,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 447.66186860234745,
+          "rmse": 888.424680091815,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 287.53109833941465,
+          "rmse": 504.64233814248223,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "GradBoost_n100_lr0.03_d2": {
+      "name": "GradBoost_n100_lr0.03_d2",
+      "overall": {
+        "mae": 404.93008259163173,
+        "rmse": 826.9024975544658,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 680.1257299432733,
+          "rmse": 1435.726304387404,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 442.12779109458955,
+          "rmse": 842.179883712191,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 285.16441199363646,
+          "rmse": 484.8178931335253,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "GradBoost_n100_lr0.03_d3": {
+      "name": "GradBoost_n100_lr0.03_d3",
+      "overall": {
+        "mae": 400.98727194667384,
+        "rmse": 837.1495059021471,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 673.7502318351577,
+          "rmse": 1444.7458528096358,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 455.46422681087176,
+          "rmse": 877.771761519859,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 265.7582033199424,
+          "rmse": 455.966633131592,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "GradBoost_n100_lr0.05_d2": {
+      "name": "GradBoost_n100_lr0.05_d2",
+      "overall": {
+        "mae": 388.54471614849354,
+        "rmse": 779.4295751543542,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 626.4058546168488,
+          "rmse": 1302.0953640264709,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 468.115946171801,
+          "rmse": 852.2797052090156,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 240.5317131187607,
+          "rmse": 400.6029822912006,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "GradBoost_n100_lr0.05_d3": {
+      "name": "GradBoost_n100_lr0.05_d3",
+      "overall": {
+        "mae": 395.641557762273,
+        "rmse": 801.1508954100827,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 619.6593568458951,
+          "rmse": 1320.0477086475696,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 491.7883678148919,
+          "rmse": 892.3641197860519,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 236.34412834790592,
+          "rmse": 396.8386450523556,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "GradBoost_n150_lr0.03_d2": {
+      "name": "GradBoost_n150_lr0.03_d2",
+      "overall": {
+        "mae": 386.44412325722146,
+        "rmse": 786.5442835277946,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 627.7268013834324,
+          "rmse": 1324.3866106271842,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 461.5214945786122,
+          "rmse": 852.5787920890532,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 241.59272431320815,
+          "rmse": 408.6336120771515,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "GradBoost_n150_lr0.03_d3": {
+      "name": "GradBoost_n150_lr0.03_d3",
+      "overall": {
+        "mae": 395.3154881398172,
+        "rmse": 803.7969668013936,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 632.9467201221349,
+          "rmse": 1344.2679942608515,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 483.5474723544716,
+          "rmse": 884.4136416535329,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 239.24677062226812,
+          "rmse": 400.4721412747203,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "GradBoost_n150_lr0.05_d2": {
+      "name": "GradBoost_n150_lr0.05_d2",
+      "overall": {
+        "mae": 391.64518247454885,
+        "rmse": 772.6146772326647,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 632.5298332674215,
+          "rmse": 1281.7761462708984,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 479.2744301366013,
+          "rmse": 856.5493550061336,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 235.138771428213,
+          "rmse": 382.18240686969733,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "GradBoost_n150_lr0.05_d3": {
+      "name": "GradBoost_n150_lr0.05_d3",
+      "overall": {
+        "mae": 395.0838114122554,
+        "rmse": 784.302121023085,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 618.2415050631407,
+          "rmse": 1278.8513778138229,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 494.2791236305277,
+          "rmse": 882.0679939495303,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 233.19112393184142,
+          "rmse": 384.2183377199535,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "BaggedTrees_n25_d3": {
+      "name": "BaggedTrees_n25_d3",
+      "overall": {
+        "mae": 404.1034411503698,
+        "rmse": 902.7319075255804,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 617.7692387430872,
+          "rmse": 1441.6660053368714,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 434.2931851148288,
+          "rmse": 936.8659112275408,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 309.88748830490744,
+          "rmse": 605.2987711976973,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "BaggedTrees_n25_d4": {
+      "name": "BaggedTrees_n25_d4",
+      "overall": {
+        "mae": 401.01343306737436,
+        "rmse": 898.9137305152504,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 617.7692387430872,
+          "rmse": 1441.6660053368714,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 435.1601554202875,
+          "rmse": 936.9989487190696,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 302.13167862477354,
+          "rmse": 592.1973122953614,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "BaggedTrees_n50_d3": {
+      "name": "BaggedTrees_n50_d3",
+      "overall": {
+        "mae": 406.27791338222164,
+        "rmse": 907.773400369497,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 621.2932547986198,
+          "rmse": 1473.9377732201483,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 442.6163964342988,
+          "rmse": 932.7230382804235,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 305.8762799494449,
+          "rmse": 604.2734262845428,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "BaggedTrees_n50_d4": {
+      "name": "BaggedTrees_n50_d4",
+      "overall": {
+        "mae": 402.5652757866946,
+        "rmse": 904.2164478622111,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 621.2932547986198,
+          "rmse": 1473.9377732201483,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 443.0430181640732,
+          "rmse": 933.0630700070536,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 297.1348015258293,
+          "rmse": 591.6677744536735,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "KNN_k3": {
+      "name": "KNN_k3",
+      "overall": {
+        "mae": 422.56651000818204,
+        "rmse": 638.044234705601,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 369.51769407828164,
+          "rmse": 662.951294457603,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 616.3201317785716,
+          "rmse": 828.5182371429656,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 257.12111651919554,
+          "rmse": 367.41549959637797,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "KNN_k5": {
+      "name": "KNN_k5",
+      "overall": {
+        "mae": 405.5267970086454,
+        "rmse": 624.2689087669537,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 410.6364015946396,
+          "rmse": 798.3112296358023,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 561.3604317608144,
+          "rmse": 756.6277846492228,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 257.72839822788944,
+          "rmse": 376.64447542168756,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "KNN_k10": {
+      "name": "KNN_k10",
+      "overall": {
+        "mae": 415.99341185964676,
+        "rmse": 685.3711855329175,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 549.760303796216,
+          "rmse": 1111.4978350208503,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 507.39124996494337,
+          "rmse": 716.5931684849236,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 288.98274246762907,
+          "rmse": 438.79851059636695,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "KNN_k15": {
+      "name": "KNN_k15",
+      "overall": {
+        "mae": 453.87162257538415,
+        "rmse": 783.4127305907791,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 708.997627241228,
+          "rmse": 1398.9911299089754,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 508.94121554385157,
+          "rmse": 738.8733666151456,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 323.5251748710115,
+          "rmse": 512.9119817305924,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "PCA_3_Ridge_1": {
+      "name": "PCA_3_Ridge_1",
+      "overall": {
+        "mae": 348.16899491703583,
+        "rmse": 549.7073389123941,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 322.5315188546584,
+          "rmse": 488.6772240691685,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 403.7060879423229,
+          "rmse": 640.3578793954114,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 303.9629266790634,
+          "rmse": 469.5676202168161,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "PCA_3_Ridge_10": {
+      "name": "PCA_3_Ridge_10",
+      "overall": {
+        "mae": 347.54260673372465,
+        "rmse": 548.6349309928254,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 324.2668073400273,
+          "rmse": 482.29081224149866,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 402.20733748139423,
+          "rmse": 636.3105007285671,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 303.42682835621446,
+          "rmse": 473.9283870178852,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "PCA_5_Ridge_1": {
+      "name": "PCA_5_Ridge_1",
+      "overall": {
+        "mae": 351.62132250616884,
+        "rmse": 555.3633961450349,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 342.9157177752828,
+          "rmse": 490.639658596841,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 401.9093038778453,
+          "rmse": 657.2726867668772,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 307.11935025504516,
+          "rmse": 461.89636750587397,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "PCA_5_Ridge_10": {
+      "name": "PCA_5_Ridge_10",
+      "overall": {
+        "mae": 350.1986587658499,
+        "rmse": 552.6347344781251,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 338.58807475726434,
+          "rmse": 482.7635448233776,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 399.8348831244561,
+          "rmse": 650.3976797765307,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 307.204055647867,
+          "rmse": 466.21415709562297,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "PCA_8_Ridge_1": {
+      "name": "PCA_8_Ridge_1",
+      "overall": {
+        "mae": 369.79237536344453,
+        "rmse": 577.3353358997161,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 332.91053755330944,
+          "rmse": 498.41379750150367,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 423.4686153599993,
+          "rmse": 696.3438265376985,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 330.7998182156176,
+          "rmse": 466.11850991100823,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    },
+    "PCA_8_Ridge_10": {
+      "name": "PCA_8_Ridge_10",
+      "overall": {
+        "mae": 359.39990423899917,
+        "rmse": 562.9552145089948,
+        "n": 510
+      },
+      "per_year": [
+        {
+          "mae": 328.68609868518905,
+          "rmse": 478.78861383084586,
+          "n": 70,
+          "validation_year": 2022
+        },
+        {
+          "mae": 405.74239103282906,
+          "rmse": 671.6220801054722,
+          "n": 213,
+          "validation_year": 2023
+        },
+        {
+          "mae": 325.38676195565523,
+          "rmse": 466.98272472330564,
+          "n": 227,
+          "validation_year": 2024
+        }
+      ]
+    }
+  },
+  "baseline_persistence": {
+    "name": "persistence_baseline",
+    "overall": {
+      "mae": 337.4215710137255,
+      "rmse": 970.7819992059123,
+      "n": 510
+    },
+    "per_year": [
+      {
+        "mae": 276.34793481428574,
+        "rmse": 413.6116954279321,
+        "n": 70,
+        "validation_year": 2022
+      },
+      {
+        "mae": 518.3344773286385,
+        "rmse": 1459.5006563766242,
+        "n": 213,
+        "validation_year": 2023
+      },
+      {
+        "mae": 186.4995687621145,
+        "rmse": 256.52297317507345,
+        "n": 227,
+        "validation_year": 2024
+      }
+    ]
+  },
+  "deployment_recommendation": {
+    "model": "persistence_baseline",
+    "reason": "rolling validation MAE가 선택 모델보다 낮아 기준선을 운영 권고",
+    "baseline_mae": 337.4215710137255,
+    "selected_model_mae": 348.84305669255815
+  },
+  "artifacts": {
+    "model": "safety_model.pkl",
+    "params": "safety_model_params.json",
+    "predictions": "safety_model_rolling_predictions.csv",
+    "coefficients": "safety_model_coefficients.csv"
+  },
+  "warnings": [
+    "현재 데이터는 4개 입력 연도 전이 행이므로 장기 일반화 성능으로 해석하면 안 된다.",
+    "2026년 최신 CCTV·시설 스냅샷은 미래정보 누수 방지를 위해 학습에서 제외했다."
+  ]
+}
