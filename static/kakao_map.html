@@ -150,7 +150,7 @@
       </div>
 
       <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-        <h3 class="text-sm font-bold text-slate-800 mb-2">시간순 롤링 교차검증 알고리즘 계열별 최고 성능 비교 (7개 계열 · Rolling MAE / RMSE)</h3>
+        <h3 class="text-sm font-bold text-slate-800 mb-2">시간순 롤링 교차검증 알고리즘 계열별 성능 비교 (7개 계열 · MAE·RMSE 종합 순위)</h3>
         <div class="relative h-72">
           <canvas id="mlChart"></canvas>
         </div>
@@ -511,7 +511,7 @@
           if (name.startsWith("BaggedTrees_")) return "랜덤포레스트 계열";
           return name;
         };
-        const fam = MODEL_META.bestPerFamily || MODEL_META.rankedModelsTop5;
+        const fam = [...(MODEL_META.bestPerFamily || MODEL_META.rankedModelsTop5)].sort((a, b) => (0.6 * a.rolling_mae + 0.4 * a.rolling_rmse) - (0.6 * b.rolling_mae + 0.4 * b.rolling_rmse));
         const labels = ["persistence_baseline", ...fam.map(m => m.name)].map(toKoreanModelName);
         const maes = [MODEL_META.baselineMae || 276.95, ...fam.map(m => m.rolling_mae)];
         const rmses = [MODEL_META.baselineRmse || 758.34, ...fam.map(m => m.rolling_rmse)];
@@ -535,15 +535,15 @@
               "작년 값 유지 (기준선)",
               "PCA+리지 (4개년 1위)",
               "엘라스틱넷 회귀",
-              "후버 로버스트 회귀",
               "리지(Ridge) 회귀",
+              "후버 로버스트 회귀",
+              "KNN (최근접 이웃)",
               "그래디언트 부스팅",
-              "랜덤포레스트 계열",
-              "KNN (최근접 이웃)"
+              "랜덤포레스트 계열"
             ],
             datasets: [
-              { label: "평균 오차 (MAE · 낮을수록 좋음)", data: [337.42, 347.54, 348.84, 352.23, 355.08, 386.44, 401.01, 405.53], backgroundColor: "#10b981", borderRadius: 4 },
-              { label: "큰 오차 (RMSE · 낮을수록 좋음)", data: [970.78, 548.63, 584.42, 603.69, 578.83, 786.54, 898.91, 624.27], backgroundColor: "#64748b", borderRadius: 4 }
+              { label: "평균 오차 (MAE · 낮을수록 좋음)", data: [337.42, 347.54, 348.84, 355.08, 352.23, 405.53, 386.44, 401.01], backgroundColor: "#10b981", borderRadius: 4 },
+              { label: "큰 오차 (RMSE · 낮을수록 좋음)", data: [970.78, 548.63, 584.42, 578.83, 603.69, 624.27, 786.54, 898.91], backgroundColor: "#64748b", borderRadius: 4 }
             ]
           },
           options: {
