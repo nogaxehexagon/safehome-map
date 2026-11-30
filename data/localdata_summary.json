@@ -1,0 +1,51 @@
+{
+  "sources_used": {
+    "식품 2/식품_유흥주점영업.csv": {
+      "total_rows": 53631,
+      "active_rows": 25219,
+      "with_valid_coords": 23967
+    },
+    "식품 1/식품_단란주점영업.csv": {
+      "total_rows": 41705,
+      "active_rows": 11508,
+      "with_valid_coords": 10772
+    },
+    "식품 1/식품_관광유흥음식점업.csv": {
+      "total_rows": 23,
+      "active_rows": 8,
+      "with_valid_coords": 7
+    },
+    "식품 2/식품_외국인전용유흥음식점업.csv": {
+      "total_rows": 678,
+      "active_rows": 312,
+      "with_valid_coords": 303
+    },
+    "문화_관광극장유흥업.csv": {
+      "total_rows": 186,
+      "active_rows": 85,
+      "with_valid_coords": 79
+    },
+    "문화_노래연습장업.csv": {
+      "total_rows": 64439,
+      "active_rows": 26314,
+      "with_valid_coords": 25217
+    },
+    "문화_숙박업.csv": {
+      "total_rows": 59092,
+      "active_rows": 31447,
+      "with_valid_coords": 28878
+    },
+    "문화_관광숙박업.csv": {
+      "total_rows": 4568,
+      "active_rows": 3677,
+      "with_valid_coords": 3014
+    },
+    "식품 5/식품_휴게음식점.csv": {
+      "total_rows": 655203,
+      "active_rows": 33571,
+      "with_valid_coords": 31153
+    }
+  },
+  "total_active_night_business_coords": 92237,
+  "total_active_convenience_coords": 31153
+}

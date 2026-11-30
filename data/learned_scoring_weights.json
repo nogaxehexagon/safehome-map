@@ -1,4 +1,98 @@
 {
+  "radius_profiles": {
+    "150": {
+      "radius_m": 150,
+      "sigma_m": 350.0,
+      "infra_scale_vs_300m": 0.683,
+      "conv_decayed_scale_vs_300m": 0.497,
+      "night_decayed_scale_vs_300m": 0.406,
+      "police_unit_bonus": 5.86,
+      "cctv_unit_bonus": 0.366,
+      "bell_unit_bonus": 1.9,
+      "convenience_unit_bonus": 0.805,
+      "night_thresholds": [
+        2.6,
+        4.9,
+        8.1
+      ],
+      "caps": {
+        "police_max_bonus": 8.0,
+        "cctv_max_bonus": 5.1,
+        "bell_max_bonus": 5.1,
+        "convenience_max_bonus": 1.8,
+        "night_business_max_penalty": -11.4
+      }
+    },
+    "300": {
+      "radius_m": 300,
+      "sigma_m": 350.0,
+      "infra_scale_vs_300m": 1.0,
+      "conv_decayed_scale_vs_300m": 1.0,
+      "night_decayed_scale_vs_300m": 1.0,
+      "police_unit_bonus": 4.0,
+      "cctv_unit_bonus": 0.25,
+      "bell_unit_bonus": 1.3,
+      "convenience_unit_bonus": 0.4,
+      "night_thresholds": [
+        6.5,
+        12.0,
+        20.0
+      ],
+      "caps": {
+        "police_max_bonus": 8.0,
+        "cctv_max_bonus": 5.1,
+        "bell_max_bonus": 5.1,
+        "convenience_max_bonus": 1.8,
+        "night_business_max_penalty": -11.4
+      }
+    },
+    "500": {
+      "radius_m": 500,
+      "sigma_m": 350.0,
+      "infra_scale_vs_300m": 1.324,
+      "conv_decayed_scale_vs_300m": 1.632,
+      "night_decayed_scale_vs_300m": 1.641,
+      "police_unit_bonus": 3.02,
+      "cctv_unit_bonus": 0.189,
+      "bell_unit_bonus": 0.98,
+      "convenience_unit_bonus": 0.245,
+      "night_thresholds": [
+        10.7,
+        19.7,
+        32.8
+      ],
+      "caps": {
+        "police_max_bonus": 8.0,
+        "cctv_max_bonus": 5.1,
+        "bell_max_bonus": 5.1,
+        "convenience_max_bonus": 1.8,
+        "night_business_max_penalty": -11.4
+      }
+    },
+    "1000": {
+      "radius_m": 1000,
+      "sigma_m": 350.0,
+      "infra_scale_vs_300m": 1.939,
+      "conv_decayed_scale_vs_300m": 2.186,
+      "night_decayed_scale_vs_300m": 2.119,
+      "police_unit_bonus": 2.06,
+      "cctv_unit_bonus": 0.129,
+      "bell_unit_bonus": 0.67,
+      "convenience_unit_bonus": 0.183,
+      "night_thresholds": [
+        13.8,
+        25.4,
+        42.4
+      ],
+      "caps": {
+        "police_max_bonus": 8.0,
+        "cctv_max_bonus": 5.1,
+        "bell_max_bonus": 5.1,
+        "convenience_max_bonus": 1.8,
+        "night_business_max_penalty": -11.4
+      }
+    }
+  },
   "crime_time_analysis": {
     "2019": {
       "known_total": 1173497,
@@ -29,5 +123,72 @@
     "convenience_max_bonus": 1.8,
     "night_business_max_penalty": -11.4
   },
-  "interpretation": "2025년 기준 전체 범죄의 70.4%(강력·폭력은 67.8%)가 야간(18~06시)에 발생하며, 전국 227개 시군구 Ridge 회귀에서 야간 상권 밀도 계수가 가장 큰 양(+)의 범죄율 상관관계를 보였습니다. 편의점은 야간상권과 분리해 생활안전 보조 가점만 유지했습니다."
+  "interpretation": "2025년 기준 전체 범죄의 70.4%(강력·폭력은 67.8%)가 야간(18~06시)에 발생하며, 전국 227개 시군구 Ridge 회귀에서 야간 상권 밀도 계수가 가장 큰 양(+)의 범죄율 상관관계를 보였습니다. 편의점은 야간상권과 분리해 생활안전 보조 가점만 유지했습니다.",
+  "empirical_spatial_scaling": {
+    "night_business": {
+      "mean_counts": {
+        "150": 6.89,
+        "300": 18.93,
+        "500": 39.17,
+        "1000": 100.47
+      },
+      "empirical_ratios_vs_300m": {
+        "150": 0.364,
+        "300": 1.0,
+        "500": 2.069,
+        "1000": 5.307
+      },
+      "fitted_spatial_exponent_alpha": 1.407
+    },
+    "convenience_store": {
+      "mean_counts": {
+        "150": 1.84,
+        "300": 4.12,
+        "500": 8.57,
+        "1000": 25.35
+      },
+      "empirical_ratios_vs_300m": {
+        "150": 0.446,
+        "300": 1.0,
+        "500": 2.079,
+        "1000": 6.154
+      },
+      "fitted_spatial_exponent_alpha": 1.425
+    },
+    "infra_walking_exponent": 0.75
+  },
+  "distance_decay_scaling": {
+    "method": "Gaussian kernel exp(-d^2 / (2 * sigma^2))",
+    "sigma_meters": 350.0,
+    "night_business": {
+      "sigma_meters": 350.0,
+      "mean_decayed_counts": {
+        "150": 6.62,
+        "300": 16.3,
+        "500": 26.75,
+        "1000": 34.55
+      },
+      "decayed_ratios_vs_300m": {
+        "150": 0.406,
+        "300": 1.0,
+        "500": 1.641,
+        "1000": 2.119
+      }
+    },
+    "convenience_store": {
+      "sigma_meters": 350.0,
+      "mean_decayed_counts": {
+        "150": 1.8,
+        "300": 3.62,
+        "500": 5.91,
+        "1000": 7.92
+      },
+      "decayed_ratios_vs_300m": {
+        "150": 0.497,
+        "300": 1.0,
+        "500": 1.632,
+        "1000": 2.186
+      }
+    }
+  }
 }

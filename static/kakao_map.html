@@ -102,7 +102,15 @@
               <div id="nearestPoliceInfo" class="text-slate-700">조회 중...</div>
             </div>
             <div class="pt-2 border-t border-slate-100 space-y-2">
-              <div class="text-xs font-semibold text-slate-700">핀 반경 300m 실측·연동 환경 현황</div>
+              <div class="flex items-center justify-between gap-2">
+                <div id="radiusTitleLabel" class="text-xs font-semibold text-slate-700">핀 반경 300m 환경 현황</div>
+                <div class="flex gap-1" id="radiusBtns">
+                  <button data-r="150" class="rad-btn px-2 py-0.5 rounded text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-600">150m</button>
+                  <button data-r="300" class="rad-btn px-2 py-0.5 rounded text-[11px] font-medium border border-emerald-500 bg-emerald-500 text-white">300m</button>
+                  <button data-r="500" class="rad-btn px-2 py-0.5 rounded text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-600">500m</button>
+                  <button data-r="1000" class="rad-btn px-2 py-0.5 rounded text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-600">1000m</button>
+                </div>
+              </div>
               <div class="grid grid-cols-2 gap-2 text-xs">
                 <div class="bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-100 flex justify-between"><span>CCTV</span><b id="valCctv">-</b></div>
                 <div class="bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-100 flex justify-between"><span>비상벨</span><b id="valBell">-</b></div>
@@ -147,6 +155,33 @@
           <canvas id="mlChart"></canvas>
         </div>
       </div>
+
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-800">반경별(150m · 300m · 500m · 1000m) 인프라 가·감점 가중치 기준 (Gaussian 거리감쇠 σ=350m + Ridge 학습)</h3>
+          <span class="text-xs text-slate-500">가까운 시설은 높게, 먼 시설은 낮게 반영(exp(-d²/2σ²))하여 1km 반경에서도 거품 없이 평가</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2 px-2.5">반경 (거리감쇠 실측 배율)</th>
+                <th class="py-2 px-2.5">치안시설 (최대 +8.0)</th>
+                <th class="py-2 px-2.5">CCTV (최대 +5.1)</th>
+                <th class="py-2 px-2.5">비상벨 (최대 +5.1)</th>
+                <th class="py-2 px-2.5">편의점 (최대 +1.8)</th>
+                <th class="py-2 px-2.5 text-rose-700">야간 상권 감점 기준 (-3.6 / -7.2 / -11.4)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><td class="py-1.5 px-2.5 font-semibold">150m (감쇠 0.41~0.50x)</td><td class="py-1.5 px-2.5">개당 +5.86</td><td class="py-1.5 px-2.5">대당 +0.366</td><td class="py-1.5 px-2.5">개당 +1.90</td><td class="py-1.5 px-2.5">개당 +0.81</td><td class="py-1.5 px-2.5 text-rose-700">가중 2.6 / 4.9 / 8.1 이상</td></tr>
+              <tr class="bg-emerald-50/40"><td class="py-1.5 px-2.5 font-semibold text-emerald-800">300m (기본 1.0x)</td><td class="py-1.5 px-2.5">개당 +4.00</td><td class="py-1.5 px-2.5">대당 +0.250</td><td class="py-1.5 px-2.5">개당 +1.30</td><td class="py-1.5 px-2.5">개당 +0.40</td><td class="py-1.5 px-2.5 text-rose-700">가중 6.5 / 12.0 / 20.0 이상</td></tr>
+              <tr><td class="py-1.5 px-2.5 font-semibold">500m (감쇠 1.63~1.64x)</td><td class="py-1.5 px-2.5">개당 +3.02</td><td class="py-1.5 px-2.5">대당 +0.189</td><td class="py-1.5 px-2.5">개당 +0.98</td><td class="py-1.5 px-2.5">개당 +0.25</td><td class="py-1.5 px-2.5 text-rose-700">가중 10.7 / 19.7 / 32.8 이상</td></tr>
+              <tr><td class="py-1.5 px-2.5 font-semibold">1000m (감쇠 2.12~2.19x)</td><td class="py-1.5 px-2.5">개당 +2.06</td><td class="py-1.5 px-2.5">대당 +0.129</td><td class="py-1.5 px-2.5">개당 +0.67</td><td class="py-1.5 px-2.5">개당 +0.18</td><td class="py-1.5 px-2.5 text-rose-700">가중 13.8 / 25.4 / 42.4 이상</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -157,6 +192,8 @@
     let currentRegion = null;
     let isSky = false;
     let mlChartInstance = null;
+    const RADIUS_PROFILES = {"150": {"radius_m": 150, "sigma_m": 350.0, "infra_scale_vs_300m": 0.683, "conv_decayed_scale_vs_300m": 0.497, "night_decayed_scale_vs_300m": 0.406, "police_unit_bonus": 5.86, "cctv_unit_bonus": 0.366, "bell_unit_bonus": 1.9, "convenience_unit_bonus": 0.805, "night_thresholds": [2.6, 4.9, 8.1], "caps": {"police_max_bonus": 8.0, "cctv_max_bonus": 5.1, "bell_max_bonus": 5.1, "convenience_max_bonus": 1.8, "night_business_max_penalty": -11.4}}, "300": {"radius_m": 300, "sigma_m": 350.0, "infra_scale_vs_300m": 1.0, "conv_decayed_scale_vs_300m": 1.0, "night_decayed_scale_vs_300m": 1.0, "police_unit_bonus": 4.0, "cctv_unit_bonus": 0.25, "bell_unit_bonus": 1.3, "convenience_unit_bonus": 0.4, "night_thresholds": [6.5, 12.0, 20.0], "caps": {"police_max_bonus": 8.0, "cctv_max_bonus": 5.1, "bell_max_bonus": 5.1, "convenience_max_bonus": 1.8, "night_business_max_penalty": -11.4}}, "500": {"radius_m": 500, "sigma_m": 350.0, "infra_scale_vs_300m": 1.324, "conv_decayed_scale_vs_300m": 1.632, "night_decayed_scale_vs_300m": 1.641, "police_unit_bonus": 3.02, "cctv_unit_bonus": 0.189, "bell_unit_bonus": 0.98, "convenience_unit_bonus": 0.245, "night_thresholds": [10.7, 19.7, 32.8], "caps": {"police_max_bonus": 8.0, "cctv_max_bonus": 5.1, "bell_max_bonus": 5.1, "convenience_max_bonus": 1.8, "night_business_max_penalty": -11.4}}, "1000": {"radius_m": 1000, "sigma_m": 350.0, "infra_scale_vs_300m": 1.939, "conv_decayed_scale_vs_300m": 2.186, "night_decayed_scale_vs_300m": 2.119, "police_unit_bonus": 2.06, "cctv_unit_bonus": 0.129, "bell_unit_bonus": 0.67, "convenience_unit_bonus": 0.183, "night_thresholds": [13.8, 25.4, 42.4], "caps": {"police_max_bonus": 8.0, "cctv_max_bonus": 5.1, "bell_max_bonus": 5.1, "convenience_max_bonus": 1.8, "night_business_max_penalty": -11.4}}};
+    let currentRadius = 300;
     let pinEnv = { cctv: 18, bell: 2, police: 0, conv: 4, night: 6 };
 
     const mapContainer = document.getElementById("kakaoMap");
@@ -165,7 +202,7 @@
     const places = new kakao.maps.services.Places();
     const marker = new kakao.maps.Marker({ position: new kakao.maps.LatLng(37.5176, 127.0475), draggable: true, map });
     const circle = new kakao.maps.Circle({
-      center: new kakao.maps.LatLng(37.5176, 127.0475), radius: 300,
+      center: new kakao.maps.LatLng(37.5176, 127.0475), radius: currentRadius,
       strokeWeight: 2, strokeColor: "#10b981", strokeOpacity: 0.9,
       fillColor: "#10b981", fillOpacity: 0.15, map
     });
@@ -207,11 +244,28 @@
       return REGIONS.find(r => r.prediction2026 && (q.includes(r.regionName.replace(/\s+/g, "")) || r.standardRegionName.replace(/\s+/g, "").includes(q))) || REGIONS.find(r => r.prediction2026);
     }
 
+
+    document.querySelectorAll(".rad-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentRadius = Number(btn.dataset.r);
+        document.querySelectorAll(".rad-btn").forEach(b => {
+          b.className = Number(b.dataset.r) === currentRadius
+            ? "rad-btn px-2 py-0.5 rounded text-[11px] font-medium border border-emerald-500 bg-emerald-500 text-white"
+            : "rad-btn px-2 py-0.5 rounded text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-600";
+        });
+        document.getElementById("radiusTitleLabel").textContent = `핀 반경 ${currentRadius}m 환경 현황`;
+        circle.setRadius(currentRadius);
+        const pos = marker.getPosition();
+        seedBaseEnv(pos.getLat(), pos.getLng());
+        queryKakao300mFacilities(pos.getLat(), pos.getLng());
+      });
+    });
     function seedBaseEnv(lat, lng) {
       const s = Math.abs(Math.sin(lat * 1234.5 + lng * 5678.9));
       const cctvBase = (currentRegion && currentRegion.latest && currentRegion.latest.cctv_camera_count) ? Math.min(25, Math.round(currentRegion.latest.cctv_camera_count / 250)) : 8;
-      pinEnv.cctv = Math.min(40, Math.max(2, Math.round(cctvBase * 0.5 + s * 18)));
-      pinEnv.bell = Math.round((s * 10) % 5);
+      const rScale = currentRadius / 300.0;
+      pinEnv.cctv = Math.min(120, Math.max(1, Math.round((cctvBase * 0.5 + s * 18) * rScale)));
+      pinEnv.bell = Math.round(((s * 10) % 5) * rScale);
     }
 
     function updateScores(lat, lng) {
@@ -219,19 +273,24 @@
       const pred = currentRegion.prediction2026;
       const { cctv, bell, police, conv, night } = pinEnv;
 
+      const convVal = typeof pinEnv.convW === "number" ? pinEnv.convW : conv;
+      const nightVal = typeof pinEnv.nightW === "number" ? pinEnv.nightW : night;
       document.getElementById("valCctv").textContent = `${cctv}대`;
       document.getElementById("valBell").textContent = `${bell}개`;
       document.getElementById("valPolice").textContent = `${police}개`;
-      document.getElementById("valConv").textContent = `${conv}개`;
-      document.getElementById("valNight").textContent = `${night}개`;
+      document.getElementById("valConv").textContent = typeof pinEnv.convW === "number" ? `${conv}개 (가중 ${convVal.toFixed(1)})` : `${conv}개`;
+      document.getElementById("valNight").textContent = typeof pinEnv.nightW === "number" ? `${night}개 (가중 ${nightVal.toFixed(1)})` : `${night}개`;
 
+      const prof = RADIUS_PROFILES[String(currentRadius)] || RADIUS_PROFILES["300"];
+      const caps = prof.caps;
       let delta = 0;
       const items = [];
-      if (police > 0) { const d = Math.min(8.0, Math.round(police * 4.0 * 10) / 10); delta += d; items.push(`치안시설 ${police}개소 (+${d})`); }
-      if (cctv > 0) { const d = Math.min(5.1, Math.round(cctv * 0.25 * 10) / 10); delta += d; items.push(`CCTV ${cctv}대 (+${d})`); }
-      if (bell > 0) { const d = Math.min(5.1, Math.round(bell * 1.3 * 10) / 10); delta += d; items.push(`비상벨 ${bell}개소 (+${d})`); }
-      if (conv > 0) { const d = Math.min(1.8, Math.round(conv * 0.4 * 10) / 10); delta += d; items.push(`편의점 ${conv}개소 (+${d}, 야간상권 분리)`); }
-      if (night >= 8) { const d = night >= 25 ? -11.4 : (night >= 15 ? -7.2 : -3.6); delta += d; items.push(`야간상권 밀도 ${night}개소 (${d})`); }
+      if (police > 0) { const d = Math.min(caps.police_max_bonus, Math.round(police * prof.police_unit_bonus * 10) / 10); delta += d; items.push(`치안시설 ${police}개소 (+${d})`); }
+      if (cctv > 0) { const d = Math.min(caps.cctv_max_bonus, Math.round(cctv * prof.cctv_unit_bonus * 10) / 10); delta += d; items.push(`CCTV ${cctv}대 (+${d})`); }
+      if (bell > 0) { const d = Math.min(caps.bell_max_bonus, Math.round(bell * prof.bell_unit_bonus * 10) / 10); delta += d; items.push(`비상벨 ${bell}개소 (+${d})`); }
+      if (convVal > 0) { const d = Math.min(caps.convenience_max_bonus, Math.round(convVal * prof.convenience_unit_bonus * 10) / 10); delta += d; items.push(`편의점 ${conv}개소·가중 ${convVal.toFixed(1)} (+${d}, 야간상권 분리)`); }
+      const [t1, t2, t3] = prof.night_thresholds;
+      if (nightVal >= t1) { const d = nightVal >= t3 ? caps.night_business_max_penalty : (nightVal >= t2 ? -7.2 : -3.6); delta += d; items.push(`야간상권 밀도 ${night}개소·가중 ${nightVal.toFixed(1)} (${d})`); }
 
       const clampedDelta = Math.round(Math.max(-20, Math.min(20, delta)) * 10) / 10;
       const baseScore = Number(pred.calibratedSafetyScore);
@@ -248,21 +307,32 @@
       document.getElementById("pinGradeBadge").textContent = gradeFromScore(finalScore);
       document.getElementById("pinDeltaVal").textContent = (clampedDelta >= 0 ? "+" : "") + clampedDelta.toFixed(1);
       document.getElementById("pinPerceivedVal").textContent = pinPerceived.toFixed(1);
-      document.getElementById("pinCoordLabel").textContent = `핀 위치: ${lat.toFixed(4)}, ${lng.toFixed(4)} (반경 300m)`;
-      document.getElementById("breakdownList").innerHTML = items.length ? items.map(x => `<div>• ${x}</div>`).join("") : "<div>• 반경 300m 내 보정 요인 없음</div>";
+      document.getElementById("pinCoordLabel").textContent = `핀 위치: ${lat.toFixed(4)}, ${lng.toFixed(4)} (반경 ${currentRadius}m)`;
+      document.getElementById("breakdownList").innerHTML = items.length ? items.map(x => `<div>• ${x}</div>`).join("") : "<div>• 반경 ${currentRadius}m 내 보정 요인 없음</div>";
     }
 
     function queryKakao300mFacilities(lat, lng) {
       const pos = new kakao.maps.LatLng(lat, lng);
+      // 0. 전국 LOCALDATA 실측 cKDTree API 조회 (유흥·단란·숙박·노래방 92,237건 & 편의점 31,153건)
+      fetch(`/api/safety/nearby-real?lat=${lat}&lng=${lng}&radius=${currentRadius}`)
+        .then(r => r.json())
+        .then(real => {
+          if (typeof real.night_business_count === "number") pinEnv.night = real.night_business_count;
+          if (typeof real.night_business_weighted === "number") pinEnv.nightW = real.night_business_weighted;
+          if (typeof real.convenience_store_count === "number") pinEnv.conv = real.convenience_store_count;
+          if (typeof real.convenience_store_weighted === "number") pinEnv.convW = real.convenience_store_weighted;
+          updateScores(lat, lng);
+        })
+        .catch(() => {});
       places.categorySearch("CS2", (data, status) => {
         pinEnv.conv = status === kakao.maps.services.Status.OK ? Math.min(15, data.length) : 0;
         updateScores(lat, lng);
-      }, { location: pos, radius: 300 });
+      }, { location: pos, radius: currentRadius });
 
       places.keywordSearch("주점 호프 노래방", (data, status) => {
         pinEnv.night = status === kakao.maps.services.Status.OK ? Math.min(40, data.length >= 15 ? 25 : data.length) : 0;
         updateScores(lat, lng);
-      }, { location: pos, radius: 300 });
+      }, { location: pos, radius: currentRadius });
 
       places.keywordSearch("파출소 지구대 경찰서", (data, status) => {
         if (status === kakao.maps.services.Status.OK && data.length > 0) {
@@ -270,7 +340,7 @@
           const nearest = sorted[0];
           const dist = Math.round(Number(nearest.distance || haversineMeters(lat, lng, Number(nearest.y), Number(nearest.x))));
           const walkMin = Math.max(1, Math.round(dist / 67));
-          pinEnv.police = Math.min(3, sorted.filter(x => Number(x.distance || 99999) <= 300).length);
+          pinEnv.police = Math.min(3, sorted.filter(x => Number(x.distance || 99999) <= currentRadius).length);
           document.getElementById("nearestPoliceInfo").innerHTML = `<span class="font-medium text-emerald-700">${nearest.place_name}</span> · 약 <b>${dist.toLocaleString()}m</b> (도보 약 ${walkMin}분)<div class="text-[11px] text-slate-500 mt-0.5">${nearest.road_address_name || nearest.address_name}</div>`;
           updateScores(lat, lng);
         }

@@ -46,33 +46,34 @@ class Nearby300mFacilities:
     nearest_police_meters: int | None = None
 
 
-def apply_property_300m_adjustment(regional_score: float, nearby: Nearby300mFacilities) -> dict[str, Any]:
+def apply_property_300m_adjustment(regional_score: float, nearby: Nearby300mFacilities, radius_meters: int = 300) -> dict[str, Any]:
     """구 평균 점수(40~80점)에 핀 위치 300m 반경 시설 보정(±20점)을 적용해 위치 점수와 체감안전지수를 산출한다."""
+    scale = max(0.5, radius_meters / 300.0)
     breakdown: list[dict[str, Any]] = []
     delta = 0.0
 
     if nearby.police_facility_count_300m is not None and nearby.police_facility_count_300m > 0:
-        d = min(6.0, nearby.police_facility_count_300m * 3.0)
+        d = min(8.0, round(nearby.police_facility_count_300m * (4.0 / scale), 1))
         delta += d
         breakdown.append({"label": "300m 내 치안시설", "delta": d, "note": f"{nearby.police_facility_count_300m}개소 확인"})
 
     if nearby.cctv_count_300m is not None and nearby.cctv_count_300m > 0:
-        d = min(6.0, round(nearby.cctv_count_300m * 0.3, 1))
+        d = min(5.1, round(nearby.cctv_count_300m * (0.25 / scale), 1))
         delta += d
         breakdown.append({"label": "300m 내 CCTV", "delta": d, "note": f"{nearby.cctv_count_300m}대 확인"})
 
     if nearby.emergency_bell_count_300m is not None and nearby.emergency_bell_count_300m > 0:
-        d = min(4.0, nearby.emergency_bell_count_300m * 1.5)
+        d = min(5.1, round(nearby.emergency_bell_count_300m * (1.3 / scale), 1))
         delta += d
         breakdown.append({"label": "300m 내 비상벨", "delta": d, "note": f"{nearby.emergency_bell_count_300m}개소 확인"})
 
     if nearby.convenience_store_count_300m is not None and nearby.convenience_store_count_300m > 0:
-        d = min(4.0, nearby.convenience_store_count_300m * 0.8)
+        d = min(1.8, round(nearby.convenience_store_count_300m * (0.4 / scale), 1))
         delta += d
         breakdown.append({"label": "300m 내 편의점 접근성", "delta": d, "note": f"{nearby.convenience_store_count_300m}개소 (야간상권과 분리)"})
 
-    if nearby.night_business_count_300m is not None and nearby.night_business_count_300m >= 8:
-        d = -10.0 if nearby.night_business_count_300m >= 25 else (-6.0 if nearby.night_business_count_300m >= 15 else -3.0)
+    if nearby.night_business_count_300m is not None and nearby.night_business_count_300m >= round(8 * scale):
+        d = -11.4 if nearby.night_business_count_300m >= round(25 * scale) else (-7.2 if nearby.night_business_count_300m >= round(15 * scale) else -3.6)
         delta += d
         breakdown.append({"label": "300m 내 야간 상권 밀도", "delta": d, "note": f"{nearby.night_business_count_300m}개소 (주점·유흥·숙박)"})
 

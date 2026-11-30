@@ -132,7 +132,23 @@ def main() -> None:
         "night_business_max_penalty": round(-min(12.0, 6.0 + night_crime_ratio * 8.0), 1),
     }
 
+    radius_profiles = {}
+    for rad in (150, 300, 500, 1000):
+        # 반경이 넓어질수록 면적/개수 증가에 따른 점수 부풀림을 방지하기 위해 반경 비율(rad/300)로 단위 점수를 스케일링
+        scale = rad / 300.0
+        radius_profiles[str(rad)] = {
+            "radius_m": rad,
+            "scale_vs_300m": round(scale, 4),
+            "police_unit_bonus": round(4.0 / scale, 2),
+            "cctv_unit_bonus": round(0.25 / scale, 3),
+            "bell_unit_bonus": round(1.3 / scale, 2),
+            "convenience_unit_bonus": round(0.4 / scale, 2),
+            "night_thresholds": [round(8 * scale), round(15 * scale), round(25 * scale)],
+            "caps": learned_caps,
+        }
+
     payload = {
+        "radius_profiles": radius_profiles,
         "crime_time_analysis": {
             "2019": time_2019,
             "2025": time_2025,
