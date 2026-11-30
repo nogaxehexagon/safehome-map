@@ -4,7 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>안심동네 안전도 ML 지도 대시보드</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17">
+document.getElementById("closeRationaleBtn").addEventListener("click", () => {
+      document.getElementById("rationaleModal").classList.add("hidden");
+    });
+    document.getElementById("rationaleModal").addEventListener("click", (e) => {
+      if (e.target.id === "rationaleModal") document.getElementById("rationaleModal").classList.add("hidden");
+    });
+
+  </script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -51,14 +59,14 @@
           </div>
         </div>
 
-        <div class="lg:col-span-5 space-y-4">
+        <div id="infoPanel" class="lg:col-span-5 space-y-4">
           <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <p class="text-xs font-medium text-emerald-700">계층 1 · 검색 구/시·군 평균 (40~80점)</p>
                 <h2 id="districtTitle" class="text-lg font-bold text-slate-900">서울특별시 강남구</h2>
               </div>
-              <span id="districtGradeBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">4등급 (주의)</span>
+              <span id="districtGradeBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">4등급 (주의)</span></div>
             </div>
 
             <div class="grid grid-cols-3 gap-2 text-center">
@@ -113,37 +121,15 @@
             </div>
 
             <div class="pt-2 border-t border-slate-100 space-y-2">
-              <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
-                <span>핀 반경 300m 시설 조건 (조절 가능)</span>
-                <button id="resetPinEnvBtn" class="text-emerald-600 hover:underline">기본값 복원</button>
+              <div class="text-xs font-semibold text-slate-700">핀 반경 300m 환경 현황 (자동 산출)</div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-100 flex justify-between"><span>CCTV</span><b id="valCctv">-</b></div>
+                <div class="bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-100 flex justify-between"><span>비상벨</span><b id="valBell">-</b></div>
+                <div class="bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-100 flex justify-between"><span>치안시설</span><b id="valPolice">-</b></div>
+                <div class="bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-100 flex justify-between"><span>편의점(분리)</span><b id="valConv">-</b></div>
+                <div class="bg-rose-50/60 rounded-lg px-2.5 py-1.5 border border-rose-100 flex justify-between col-span-2"><span>야간 상권 밀도 (주점·유흥·숙박)</span><b id="valNight" class="text-rose-700">-</b></div>
               </div>
-              <div class="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
-                <label class="flex flex-col gap-1">
-                  <span>CCTV (<b id="lblCctv">18</b>대)</span>
-                  <input id="inpCctv" type="range" min="0" max="40" value="18" class="accent-emerald-600" />
-                </label>
-                <label class="flex flex-col gap-1">
-                  <span>비상벨 (<b id="lblBell">2</b>개)</span>
-                  <input id="inpBell" type="range" min="0" max="10" value="2" class="accent-emerald-600" />
-                </label>
-                <label class="flex flex-col gap-1">
-                  <span>치안시설 (<b id="lblPolice">1</b>개)</span>
-                  <input id="inpPolice" type="range" min="0" max="3" value="1" class="accent-emerald-600" />
-                </label>
-                <label class="flex flex-col gap-1">
-                  <span>편의점 접근성 (<b id="lblConv">4</b>개, 분리)</span>
-                  <input id="inpConv" type="range" min="0" max="15" value="4" class="accent-emerald-600" />
-                </label>
-                <label class="flex flex-col gap-1 col-span-2">
-                  <span>야간 상권 밀도 - 주점·유흥·숙박 (<b id="lblNight">6</b>개, 편의점과 분리)</span>
-                  <input id="inpNight" type="range" min="0" max="40" value="6" class="accent-rose-500" />
-                </label>
-              </div>
-              <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-200 text-xs space-y-0.5">
-              <div class="font-semibold text-slate-800">가장 가까운 치안기관 (경찰서·파출소·치안센터)</div>
-              <div id="nearestPoliceInfo" class="text-slate-700">조회 중...</div>
-            </div>
-            <div id="breakdownList" class="text-xs text-slate-600 space-y-1 pt-1"></div>
+              <div id="breakdownList" class="text-xs text-slate-600 space-y-1 pt-1"></div>
             </div>
           </div>
         </div>
@@ -221,32 +207,25 @@
       return best;
     }
 
+    let pinEnv = { cctv: 18, bell: 2, police: 1, conv: 4, night: 6 };
     function seedPinEnvFromCoords(lat, lng, region) {
       const s = Math.abs(Math.sin(lat * 1234.5 + lng * 5678.9));
-      const cctv = Math.round(6 + s * 22);
-      const bell = Math.round((s * 10) % 5);
-      const police = s > 0.65 ? 1 : 0;
-      const conv = Math.round(1 + ((s * 17) % 8));
-      const night = Math.round(((region.night || 200) > 600 ? 10 : 3) + ((s * 23) % 14));
-      document.getElementById("inpCctv").value = cctv;
-      document.getElementById("inpBell").value = bell;
-      document.getElementById("inpPolice").value = police;
-      document.getElementById("inpConv").value = conv;
-      document.getElementById("inpNight").value = night;
+      pinEnv = {
+        cctv: Math.round(6 + s * 22),
+        bell: Math.round((s * 10) % 5),
+        police: s > 0.65 ? 1 : 0,
+        conv: Math.round(1 + ((s * 17) % 8)),
+        night: Math.round(((region.night || 200) > 600 ? 10 : 3) + ((s * 23) % 14)),
+      };
     }
 
     function computePinScore() {
-      const cctv = Number(document.getElementById("inpCctv").value);
-      const bell = Number(document.getElementById("inpBell").value);
-      const police = Number(document.getElementById("inpPolice").value);
-      const conv = Number(document.getElementById("inpConv").value);
-      const night = Number(document.getElementById("inpNight").value);
-
-      document.getElementById("lblCctv").textContent = cctv;
-      document.getElementById("lblBell").textContent = bell;
-      document.getElementById("lblPolice").textContent = police;
-      document.getElementById("lblConv").textContent = conv;
-      document.getElementById("lblNight").textContent = night;
+      const { cctv, bell, police, conv, night } = pinEnv;
+      document.getElementById("valCctv").textContent = `${cctv}대`;
+      document.getElementById("valBell").textContent = `${bell}개`;
+      document.getElementById("valPolice").textContent = `${police}개`;
+      document.getElementById("valConv").textContent = `${conv}개`;
+      document.getElementById("valNight").textContent = `${night}개`;
 
       let delta = 0;
       const items = [];
@@ -344,9 +323,8 @@
       // 서해5도(백령·연평) 포함 인천·경기 해안권
       if (lat >= 37.10 && lat <= 38.05 && lng >= 124.60 && lng <= 126.80) return true;
       // 한반도 남부(휴전선 이남 본토 및 도서 연안)
-      if (lat >= 34.00 && lat <= 38.62 && lng >= 125.80 && lng <= 129.60) {
-        // 동해안 북쪽(고성~울산) 대각선 경계 및 서남해 도서 포함
-        if (lat > 37.85 && lng < 126.50) return false;
+      const mdlLat = 37.75 + Math.max(0, (lng - 126.5)) * 0.36;
+      if (lat >= 34.00 && lat <= Math.min(38.62, mdlLat) && lng >= 125.90 && lng <= 129.60) {
         return true;
       }
       return false;
@@ -380,10 +358,11 @@
 
     function movePinTo(lat, lng, explicitRegion = null) {
       if (!isWithinKoreaTerritory(lat, lng)) {
-        pinMarker.setLatLng([pinLat, pinLng]);
-        showTerritoryNotice("대한민국 영토(독도 포함) 범위 내만 클릭하거나 핀을 이동할 수 있습니다.");
+        document.getElementById("infoPanel").classList.add("hidden");
+        showTerritoryNotice("대한민국 영토(독도 포함) 밖(북한·해외·해상)은 안전도 정보를 표시하지 않습니다.");
         return;
       }
+      document.getElementById("infoPanel").classList.remove("hidden");
       showTerritoryNotice("");
       pinLat = lat;
       pinLng = lng;
@@ -445,9 +424,6 @@
 
     document.getElementById("searchBtn").addEventListener("click", searchDistrict);
     document.getElementById("regionSearch").addEventListener("keydown", e => { if (e.key === "Enter") searchDistrict(); });
-    ["inpCctv", "inpBell", "inpPolice", "inpConv", "inpNight"].forEach(id => {
-      document.getElementById(id).addEventListener("input", computePinScore);
-    });
     document.getElementById("toggleBaseLayerBtn").addEventListener("click", () => {
       isSatMode = !isSatMode;
       if (isSatMode) {
@@ -473,11 +449,6 @@
     document.getElementById("zoomPinBtn").addEventListener("click", () => {
       map.setView([pinLat, pinLng], 14);
     });
-    document.getElementById("resetPinEnvBtn").addEventListener("click", () => {
-      seedPinEnvFromCoords(pinLat, pinLng, currentRegion);
-      computePinScore();
-    });
-
     document.getElementById("tabMapBtn").addEventListener("click", () => {
       document.getElementById("mapSection").classList.remove("hidden");
       document.getElementById("mlSection").classList.add("hidden");
