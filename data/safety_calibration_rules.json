@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "baseYear": 2025,
   "targetPredictionYear": 2026,
-  "recommendedModel": "persistence_baseline",
-  "researchMlModel": "ElasticNet_alpha_0.5_l1_0.7",
+  "recommendedModel": "GradBoost_n100_lr0.05_d3",
+  "researchMlModel": "GradBoost_n100_lr0.05_d3",
   "regionalScoreRange": {
     "min": 40.0,
     "max": 80.0
@@ -15,7 +15,7 @@
   "calibration": {
     "regionalMinScore": 40.0,
     "regionalMaxScore": 80.0,
-    "rawMinScore": 7.87,
+    "rawMinScore": 6.64,
     "rawMaxScore": 92.34,
     "gradeThresholds": {
       "1등급 (매우 안전)": ">=72",

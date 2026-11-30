@@ -11,7 +11,7 @@ import numpy as np
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 OUT_DIR = BASE_DIR / 'data'
-DATA = OUT_DIR / 'safety_region_year_enriched_model_ready.csv'
+DATA = OUT_DIR / 'safety_region_year_10y_model_ready.csv'
 MODEL_OUT = OUT_DIR / 'safety_model.pkl'
 PARAMS_OUT = OUT_DIR / 'safety_model_params.json'
 METRICS_OUT = OUT_DIR / 'safety_model_metrics.json'
@@ -24,17 +24,18 @@ BASE_FEATURES = [
     'violent_crime_rate_per_100k',
     'theft_rate_per_100k',
     'resident_population',
-    'business_total_count_lag1',
     'convenience_store_count_lag1',
     'bar_count_lag1',
     'karaoke_count_lag1',
     'entertainment_business_count_lag1',
     'lodging_business_count_lag1',
     'night_business_count_lag1',
+    'single_household_ratio',
+    'elderly_ratio',
+    'youth_ratio',
 ]
 LOG_FEATURES = {
     'resident_population',
-    'business_total_count_lag1',
     'convenience_store_count_lag1',
     'bar_count_lag1',
     'karaoke_count_lag1',
@@ -67,8 +68,10 @@ def load():
         X.append(features)
         y.append(num(row['next_year_crime_rate_per_100k']))
         years.append(int(row['year']))
-        meta.append({'region_code': row['region_code'], 'region_name': row['region_name_standard'], 'year': int(row['year'])})
-    return np.asarray(X, dtype=float), np.asarray(y, dtype=float), np.asarray(years), meta
+        meta.append({'region_code': row.get('region_code', ''), 'region_name': row.get('region_name_standard') or row.get('region_key', ''), 'year': int(row['year'])})
+    X_arr, y_arr, yr_arr = np.asarray(X, dtype=float), np.asarray(y, dtype=float), np.asarray(years)
+    keep = ~np.isnan(y_arr)
+    return X_arr[keep], y_arr[keep], yr_arr[keep], [m for m, k in zip(meta, keep) if k]
 
 
 class MedianIndicatorStandardizer:
@@ -368,7 +371,7 @@ def score(y_true, y_pred):
 
 def rolling_evaluate(name, factory, X, y, years):
     predictions, per_year = [], []
-    for validation_year in [2022, 2023, 2024]:
+    for validation_year in [2018, 2019, 2020, 2021, 2022, 2023, 2024]:
         train_mask = years < validation_year
         valid_mask = years == validation_year
         if not train_mask.any() or not valid_mask.any():
@@ -388,7 +391,7 @@ def rolling_evaluate(name, factory, X, y, years):
 
 def persistence_evaluate(X, y, years):
     predictions, per_year = [], []
-    for validation_year in [2022, 2023, 2024]:
+    for validation_year in [2018, 2019, 2020, 2021, 2022, 2023, 2024]:
         valid_mask = years == validation_year
         if not valid_mask.any():
             continue
@@ -482,7 +485,7 @@ def main():
 
     chosen_result, _ = rolling_evaluate(best_name, factories[best_name], X, y, years)
     chosen_pred_rows = []
-    for validation_year in [2022, 2023, 2024]:
+    for validation_year in [2018, 2019, 2020, 2021, 2022, 2023, 2024]:
         train_mask = years < validation_year
         valid_mask = years == validation_year
         model = factories[best_name]()
@@ -511,7 +514,7 @@ def main():
             'population_2021_reference': '2021-12-31',
             'current_snapshot_features_excluded': True,
         },
-        'validation': {'method': 'rolling time split', 'validation_years': [2022, 2023, 2024], 'target': 'next_year_crime_rate_per_100k', 'candidates_evaluated': len(candidates)},
+        'validation': {'method': 'rolling time split', 'validation_years': [2018, 2019, 2020, 2021, 2022, 2023, 2024], 'target': 'next_year_crime_rate_per_100k', 'candidates_evaluated': len(candidates)},
         'selected_model': best_name,
         'selected_model_result': chosen_result,
         'ranked_models': [{'name': name, 'rolling_mae': mae, 'rolling_rmse': candidates[name]['overall']['rmse']} for name, mae in ranked],
@@ -525,7 +528,7 @@ def main():
         },
         'artifacts': {'model': MODEL_OUT.name, 'params': PARAMS_OUT.name if PARAMS_OUT.exists() else None, 'predictions': PRED_OUT.name, 'coefficients': COEF_OUT.name if COEF_OUT.exists() else None},
         'warnings': [
-            '현재 데이터는 4개 입력 연도 전이 행이므로 장기 일반화 성능으로 해석하면 안 된다.',
+            '2016~2025년 10년 치 시·군·구 데이터(2016~2024 입력 전이, 7개년 롤링 검증)로 학습·평가했다.',
             '2026년 최신 CCTV·시설 스냅샷은 미래정보 누수 방지를 위해 학습에서 제외했다.',
         ],
     }

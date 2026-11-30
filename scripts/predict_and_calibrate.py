@@ -3,9 +3,14 @@ from __future__ import annotations
 import csv
 import json
 import math
+import pickle
+import sys
 from pathlib import Path
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import train_safety_model  # noqa: F401 - needed for unpickling model classes
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = BASE_DIR / 'data'
@@ -82,7 +87,48 @@ def main() -> None:
     ]
     latest_rows.sort(key=lambda r: r['region_code'])
 
-    if params is not None:
+    # Merge 2025 features from 10y model-ready CSV if present
+    ten_y_csv = DATA_DIR / 'safety_region_year_10y_model_ready.csv'
+    if ten_y_csv.exists():
+        with ten_y_csv.open(encoding='utf-8-sig', newline='') as f:
+            ten_rows = {r['region_code']: r for r in csv.DictReader(f) if int(r['year']) == 2025 and r.get('region_code')}
+        for r in latest_rows:
+            tr = ten_rows.get(r['region_code'])
+            if tr:
+                for k in ('crime_rate_per_100k', 'serious_crime_rate_per_100k', 'violent_crime_rate_per_100k',
+                          'theft_rate_per_100k', 'resident_population', 'convenience_store_count_lag1',
+                          'bar_count_lag1', 'karaoke_count_lag1', 'entertainment_business_count_lag1',
+                          'lodging_business_count_lag1', 'night_business_count_lag1',
+                          'single_household_ratio', 'elderly_ratio', 'youth_ratio'):
+                    if tr.get(k):
+                        r[k] = tr[k]
+
+    model_pkl = DATA_DIR / 'safety_model.pkl'
+    if model_pkl.exists():
+        class _Unpickler(pickle.Unpickler):
+            def find_class(self, module, name):
+                if module == '__main__' and hasattr(train_safety_model, name):
+                    return getattr(train_safety_model, name)
+                return super().find_class(module, name)
+        with model_pkl.open('rb') as f:
+            bundle = _Unpickler(f).load()
+        model_obj = bundle['model']
+        feature_names = bundle['feature_names']
+        log_features = set(bundle['log_features'])
+        X_list = []
+        for r in latest_rows:
+            feats = []
+            for name in feature_names:
+                v = num(r.get(name))
+                if v is None:
+                    feats.append(float('nan'))
+                elif name in log_features:
+                    feats.append(math.log1p(max(0.0, v)))
+                else:
+                    feats.append(v)
+            X_list.append(feats)
+        ml_preds = model_obj.predict(np.asarray(X_list, dtype=float))
+    elif params is not None:
         feature_names = params['feature_names']
         log_features = set(params['log_features'])
         X_list = []

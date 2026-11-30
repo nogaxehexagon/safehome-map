@@ -1,9 +1,9 @@
 {
   "note": "행정안전부 2025년 지역안전지수(범죄·생활안전 분야)는 학습 정답값이 아닌 외부 검증용 지표로만 사용함",
   "matched_regions": 225,
-  "spearman_score_vs_mois_crime_grade": -0.5374,
-  "spearman_score_pvalue": 3.0871697459994916e-18,
-  "spearman_grade_vs_mois_crime_grade": 0.503,
-  "exact_grade_match_rate": 0.4044,
-  "within_1_grade_match_rate": 0.8267
+  "spearman_score_vs_mois_crime_grade": -0.5442,
+  "spearman_score_pvalue": 9.59521249237357e-19,
+  "spearman_grade_vs_mois_crime_grade": 0.5253,
+  "exact_grade_match_rate": 0.4178,
+  "within_1_grade_match_rate": 0.84
 }
