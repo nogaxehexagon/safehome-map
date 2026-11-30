@@ -313,6 +313,8 @@
 
     function queryKakao300mFacilities(lat, lng) {
       const pos = new kakao.maps.LatLng(lat, lng);
+      pinEnv.convW = null;
+      pinEnv.nightW = null;
       // 0. 전국 LOCALDATA 실측 cKDTree API 조회 (유흥·단란·숙박·노래방 92,237건 & 편의점 31,153건)
       fetch(`/api/safety/nearby-real?lat=${lat}&lng=${lng}&radius=${currentRadius}`)
         .then(r => r.json())
@@ -323,28 +325,56 @@
           if (typeof real.convenience_store_weighted === "number") pinEnv.convW = real.convenience_store_weighted;
           updateScores(lat, lng);
         })
-        .catch(() => {});
-      places.categorySearch("CS2", (data, status) => {
-        pinEnv.conv = status === kakao.maps.services.Status.OK ? Math.min(15, data.length) : 0;
-        updateScores(lat, lng);
-      }, { location: pos, radius: currentRadius });
+        .catch(() => {
+          places.categorySearch("CS2", (data, status) => {
+            if (pinEnv.convW === null) {
+              pinEnv.conv = status === kakao.maps.services.Status.OK ? Math.min(15, data.length) : 0;
+              updateScores(lat, lng);
+            }
+          }, { location: pos, radius: currentRadius });
+          places.keywordSearch("주점 호프 노래방", (data, status) => {
+            if (pinEnv.nightW === null) {
+              pinEnv.night = status === kakao.maps.services.Status.OK ? Math.min(40, data.length >= 15 ? 25 : data.length) : 0;
+              updateScores(lat, lng);
+            }
+          }, { location: pos, radius: currentRadius });
+        });
 
-      places.keywordSearch("주점 호프 노래방", (data, status) => {
-        pinEnv.night = status === kakao.maps.services.Status.OK ? Math.min(40, data.length >= 15 ? 25 : data.length) : 0;
-        updateScores(lat, lng);
-      }, { location: pos, radius: currentRadius });
+      // 경찰서·지구대·파출소 각각 검색 후 병합(카카오 키워드 AND 검색 누락 방지)
+      const searchPoliceKw = (kw) => new Promise((resolve) => {
+        places.keywordSearch(kw, (data, status) => {
+          resolve(status === kakao.maps.services.Status.OK ? data : []);
+        }, { location: pos, radius: 5000, sort: kakao.maps.services.SortBy.DISTANCE });
+      });
 
-      places.keywordSearch("파출소 지구대 경찰서", (data, status) => {
-        if (status === kakao.maps.services.Status.OK && data.length > 0) {
-          const sorted = [...data].sort((a, b) => Number(a.distance || 99999) - Number(b.distance || 99999));
+      Promise.all([searchPoliceKw("경찰서"), searchPoliceKw("지구대"), searchPoliceKw("파출소")]).then((lists) => {
+        const seen = new Map();
+        for (const list of lists) {
+          for (const item of list) {
+            const name = item.place_name || "";
+            const cat = item.category_name || "";
+            if (/(주차장|어린이집|식당|매점|ATM|무인|테니스|사격|민원실|유실물|경비실|안내소)/.test(name)) continue;
+            if (!/(경찰서|지구대|파출소|치안센터)/.test(name) && !/(경찰서|지구대|파출소)/.test(cat)) continue;
+            const dist = Math.round(Number(item.distance || haversineMeters(lat, lng, Number(item.y), Number(item.x))));
+            if (!seen.has(item.id) || dist < seen.get(item.id)._dist) {
+              seen.set(item.id, { ...item, _dist: dist });
+            }
+          }
+        }
+        const sorted = Array.from(seen.values()).sort((a, b) => a._dist - b._dist);
+        if (sorted.length > 0) {
           const nearest = sorted[0];
-          const dist = Math.round(Number(nearest.distance || haversineMeters(lat, lng, Number(nearest.y), Number(nearest.x))));
+          const dist = nearest._dist;
           const walkMin = Math.max(1, Math.round(dist / 67));
-          pinEnv.police = Math.min(3, sorted.filter(x => Number(x.distance || 99999) <= currentRadius).length);
+          pinEnv.police = Math.min(3, sorted.filter(x => x._dist <= currentRadius).length);
           document.getElementById("nearestPoliceInfo").innerHTML = `<span class="font-medium text-emerald-700">${nearest.place_name}</span> · 약 <b>${dist.toLocaleString()}m</b> (도보 약 ${walkMin}분)<div class="text-[11px] text-slate-500 mt-0.5">${nearest.road_address_name || nearest.address_name}</div>`;
           updateScores(lat, lng);
+        } else {
+          pinEnv.police = 0;
+          document.getElementById("nearestPoliceInfo").textContent = "반경 5km 내 치안기관 검색 결과 없음";
+          updateScores(lat, lng);
         }
-      }, { location: pos, radius: 2000, sort: kakao.maps.services.SortBy.DISTANCE });
+      });
     }
 
     function movePin(lat, lng) {
