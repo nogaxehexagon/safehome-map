@@ -107,7 +107,7 @@ def main() -> None:
     payload = {
         "schemaVersion": 2,
         "source": "사용자 업로드 데이터셋 / safety_region_year_enriched.csv (2021-12-31 인구 보정 및 40~80 지역점수 반영)",
-        "historicalYears": [2021, 2022, 2023, 2024, 2025],
+        "historicalYears": [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
         "latestSnapshotYear": 2025,
         "predictionTargetYear": 2026,
         "currentFacilitySnapshot": "2026",
@@ -116,8 +116,14 @@ def main() -> None:
             "researchMlModel": metrics.get("selected_model", "ElasticNet_alpha_0.5_l1_0.7"),
             "candidatesEvaluated": metrics.get("validation", {}).get("candidates_evaluated", 65),
             "baselineMae": metrics.get("baseline_persistence", {}).get("overall", {}).get("mae"),
+            "baselineRmse": metrics.get("baseline_persistence", {}).get("overall", {}).get("rmse"),
             "researchMlMae": metrics.get("selected_model_result", {}).get("overall", {}).get("mae"),
             "rankedModelsTop5": metrics.get("ranked_models", [])[:5],
+            "bestPerFamily": [
+                next(r for r in metrics.get("ranked_models", []) if r["name"].startswith(pref))
+                for pref in ("GradBoost_", "HuberRobust_", "ElasticNet_", "Ridge_", "PCA_", "KNN_", "BaggedTrees_")
+                if any(r["name"].startswith(pref) for r in metrics.get("ranked_models", []))
+            ],
             "calibration": rules.get("calibration"),
             "layerSeparation": rules.get("layerSeparation"),
         },
