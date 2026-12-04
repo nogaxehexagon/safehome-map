@@ -413,27 +413,27 @@
       pinEnv.convW = null;
       pinEnv.nightW = null;
 
-      // 아파트 단지 여부 판별 후, 단지 중심 또는 150m 격자로 조회 기준 통일(단지 내 일관성 확보)
+      // 아파트 단지 여부 판별(ㄴ자·대단지 구석 동까지 포함해 최대 260m 이내 단지 대표 좌표로 통일)
       const checkAptByPlace = new Promise((resolve) => {
         places.keywordSearch("아파트", (data, status) => {
           if (status === kakao.maps.services.Status.OK && data.length > 0) {
-            const near = data.find(d => Number(d.distance || 9999) <= 130 && !/(상가|부동산|주차장|정문|후문|어린이집)/.test(d.place_name));
-            if (near) { resolve({ isApt: true, name: near.place_name, y: Number(near.y), x: Number(near.x) }); return; }
+            const near = data.find(d => Number(d.distance || 9999) <= 260 && !/(상가|부동산|주차장|정문|후문|어린이집|경비실|관리사무소)/.test(d.place_name));
+            if (near) { resolve({ isApt: true, dist: Number(near.distance || 0), name: near.place_name, y: Number(near.y), x: Number(near.x) }); return; }
           }
           resolve({ isApt: false });
-        }, { location: new kakao.maps.LatLng(lat, lng), radius: 130, sort: kakao.maps.services.SortBy.DISTANCE });
+        }, { location: new kakao.maps.LatLng(lat, lng), radius: 260, sort: kakao.maps.services.SortBy.DISTANCE });
       });
 
       const checkAptByAddr = new Promise((resolve) => {
         geocoder.coord2Address(lng, lat, (res, status) => {
           if (status === kakao.maps.services.Status.OK && res && res[0]) {
             const bname = res[0].road_address?.building_name || "";
-            if (/(아파트|단지|주공|자이|래미안|푸르지오|힐스테이트|아이파크|롯데캐슬|e편한세상|더샵|호반|반도|우미린|센트럴|스위첸|마을)/.test(bname)) {
-              resolve({ isApt: true, name: bname });
-              return;
-            }
+            const isCommercial = /(상가|빌딩|타워|프라자|오피스텔|모텔|호텔|주점|병원|의원|학교|마트|백화점|공장|창고|주차장)/.test(bname);
+            const isAptName = /(아파트|단지|주공|자이|래미안|푸르지오|힐스테이트|아이파크|롯데캐슬|e편한세상|더샵|호반|반도|우미린|센트럴|스위첸|마을|\d{3}동)/.test(bname);
+            resolve({ isApt: !isCommercial && isAptName, isCommercial, name: bname });
+            return;
           }
-          resolve({ isApt: false });
+          resolve({ isApt: false, isCommercial: false });
         });
       });
 
@@ -442,7 +442,8 @@
       pinEnv.aptNote = "";
       Promise.all([checkAptByPlace, checkAptByAddr]).then(([pRes, aRes]) => {
         let qLat = lat, qLng = lng;
-        if (pRes.isApt || aRes.isApt) {
+        const matchedApt = aRes.isApt || (pRes.isApt && !aRes.isCommercial && pRes.dist <= 260);
+        if (matchedApt) {
           pinEnv.isApartment = true;
           pinEnv.aptName = pRes.name || aRes.name || "아파트 단지";
           if (pRes.y && pRes.x) { qLat = pRes.y; qLng = pRes.x; }
@@ -701,7 +702,7 @@
       MODEL_META = ds.modelMetadata || {};
       if (MODEL_META.candidatesEvaluated) {
         document.getElementById("mlCandidateCount").textContent = `${MODEL_META.candidatesEvaluated}개`;
-        document.getElementById("tabMlBtn").textContent = `ML 학습 결과 (${MODEL_META.candidatesEvaluated}개 모델)`;
+        document.getElementById("tabMlBtn").textContent = "ML 학습 결과 (7개 모델)";
       }
       if (MODEL_META.rankedModelsTop5 && MODEL_META.rankedModelsTop5.length > 0) {
         const best = MODEL_META.rankedModelsTop5[0];
