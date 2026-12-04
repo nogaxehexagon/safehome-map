@@ -3,5 +3,5 @@ pandas>=2.0.0
 scipy>=1.10.0
 matplotlib>=3.7.0
 fastapi==0.115.12
-uvicorn==0.34.0
-pydantic==2.10.6
+uvicorn>=0.32.0
+pydantic>=2.10.0
