@@ -175,6 +175,7 @@ def _fetch_data_go_kr(url: str, service_key: str, params: dict[str, str]) -> lis
 
 def _norm_apt_name(name: str) -> str:
     s = re.sub(r"\s+", "", name or "")
+    s = re.sub(r"\d+동$", "", s)
     s = re.sub(r"(아파트|단지)$", "", s)
     return s.lower()
 
