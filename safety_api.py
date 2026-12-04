@@ -112,7 +112,7 @@ def serve_map_app():
 def nearby_real_facilities(
     lat: float = Query(...),
     lng: float = Query(...),
-    radius: int = Query(300, ge=100, le=2000),
+    radius: int = Query(150, ge=10, le=2000),
 ):
     """전국 LOCALDATA 실측 좌표 cKDTree에서 반경 내 실제 개수와 Gaussian 거리감쇠(σ=350m) 가중 합계를 조회한다."""
     qx, qy = _latlng_to_m(lat, lng)
