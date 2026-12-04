@@ -443,7 +443,7 @@
       Promise.all([checkAptByPlace, checkAptByAddr]).then(([pRes, aRes]) => {
         let qLat = lat, qLng = lng;
         // 건물명이 아파트이거나, 건물명이 없는 단지 내부(85m 이내)일 때만 아파트로 판별
-        const matchedApt = aRes.isApt || (pRes.isApt && !aRes.isNonAptBldg && pRes.dist <= 85);
+        const matchedApt = aRes.isApt || (pRes.isApt && !aRes.isNonAptBldg && pRes.dist <= 30);
         if (matchedApt) {
           pinEnv.isApartment = true;
           pinEnv.aptName = pRes.name || aRes.name || "아파트 단지";
