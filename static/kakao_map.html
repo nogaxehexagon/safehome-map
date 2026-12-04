@@ -361,7 +361,7 @@
 
       const convVal = typeof pinEnv.convW === "number" ? pinEnv.convW : conv;
       const nightVal = typeof pinEnv.nightW === "number" ? pinEnv.nightW : night;
-      document.getElementById("valCctv").textContent = `${cctv}대`;
+      document.getElementById("valCctv").textContent = pinEnv.aptRealCctv ? `${cctv}대 (단지 실측)` : `${cctv}대`;
       document.getElementById("valBell").textContent = `${bell}개`;
       document.getElementById("valPolice").textContent = `${police}개`;
       document.getElementById("valConv").textContent = typeof pinEnv.convW === "number" ? `${conv}개 (가중 ${convVal.toFixed(1)})` : `${conv}개`;
@@ -375,7 +375,12 @@
       if (cctv > 0) { const d = Math.min(caps.cctv_max_bonus, Math.round(cctv * prof.cctv_unit_bonus * 10) / 10); delta += d; items.push(`CCTV ${cctv}대 (+${d})`); }
       if (bell > 0) { const d = Math.min(caps.bell_max_bonus, Math.round(bell * prof.bell_unit_bonus * 10) / 10); delta += d; items.push(`비상벨 ${bell}개소 (+${d})`); }
       if (convVal > 0) { const d = Math.min(caps.convenience_max_bonus, Math.round(convVal * prof.convenience_unit_bonus * 10) / 10); delta += d; items.push(`편의점 ${conv}개소·가중 ${convVal.toFixed(1)} (+${d}, 야간상권 분리)`); }
-      if (pinEnv.isApartment) { delta += 4.0; items.push(`아파트 단지 방범·출입통제 (${pinEnv.aptName || "단지 내부"}, +4.0)`); }
+      if (pinEnv.isApartment) {
+        const aptBonus = typeof pinEnv.aptBonus === "number" ? pinEnv.aptBonus : 4.0;
+        const aptNote = pinEnv.aptNote ? ` · ${pinEnv.aptNote}` : "";
+        delta += aptBonus;
+        items.push(`아파트 단지 방범·출입통제 (${pinEnv.aptName || "단지 내부"}${aptNote}, +${aptBonus.toFixed(1)})`);
+      }
       const [t1, t2, t3] = prof.night_thresholds;
       if (nightVal >= t1) { const d = nightVal >= t3 ? caps.night_business_max_penalty : (nightVal >= t2 ? -7.2 : -3.6); delta += d; items.push(`야간상권 밀도 ${night}개소·가중 ${nightVal.toFixed(1)} (${d})`); }
 
@@ -432,6 +437,9 @@
         });
       });
 
+      pinEnv.aptRealCctv = false;
+      pinEnv.aptBonus = 4.0;
+      pinEnv.aptNote = "";
       Promise.all([checkAptByPlace, checkAptByAddr]).then(([pRes, aRes]) => {
         let qLat = lat, qLng = lng;
         if (pRes.isApt || aRes.isApt) {
@@ -439,6 +447,27 @@
           pinEnv.aptName = pRes.name || aRes.name || "아파트 단지";
           if (pRes.y && pRes.x) { qLat = pRes.y; qLng = pRes.x; }
           else { [qLat, qLng] = snapToGrid(lat, lng); }
+          if (pinEnv.bjdCode) {
+            fetch(`/api/safety/apt-info?bjd_code=${encodeURIComponent(pinEnv.bjdCode)}&apt_name=${encodeURIComponent(pinEnv.aptName)}`)
+              .then(r => r.json())
+              .then(apt => {
+                if (apt && apt.matched) {
+                  if (typeof apt.cctv_count === "number" && apt.cctv_count > 0) {
+                    pinEnv.cctv = apt.cctv_count;
+                    pinEnv.aptRealCctv = true;
+                  }
+                  const sec = typeof apt.security_staff === "number" ? apt.security_staff : 0;
+                  const hasGate = apt.access_control && !/미설치|없음/.test(apt.access_control);
+                  pinEnv.aptBonus = Math.min(5.0, Math.round((2.5 + (sec >= 5 ? 1.5 : (sec > 0 ? 0.8 : 0.4)) + (hasGate ? 1.0 : 0.0)) * 10) / 10);
+                  const notes = [];
+                  if (sec > 0) notes.push(`경비 ${sec}명`);
+                  if (apt.access_control) notes.push(apt.access_control);
+                  pinEnv.aptNote = notes.length ? `K-apt 실측: ${notes.join("·")}` : "K-apt 실측";
+                  updateScores(lat, lng);
+                }
+              })
+              .catch(() => {});
+          }
         } else {
           [qLat, qLng] = snapToGrid(lat, lng);
         }
@@ -528,6 +557,8 @@
           currentRegion = matchRegionByName("경상북도 울릉군");
         } else {
           const h = res.find(r => r.region_type === "H") || res[0];
+          const b = res.find(r => r.region_type === "B") || h;
+          pinEnv.bjdCode = b ? String(b.code || "") : "";
           document.getElementById("pinDongLabel").textContent = `상세 위치: ${h.address_name}`;
           currentRegion = matchRegionByName(`${h.region_1depth_name} ${h.region_2depth_name}`);
         }
