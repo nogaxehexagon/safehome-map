@@ -17,11 +17,11 @@
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1 class="text-lg font-bold tracking-tight">안심동네 안전도 ML 지도 (최신 카카오맵)</h1>
-        <p class="text-xs text-slate-300">2016~2025년 통계 기반 2026년 예측 안전도 · 치안기관 3,446개소 · 구 평균(40~80점) + 핀 150~1000m 거리감쇠 연동(±20점)</p>
+        <p class="text-xs text-slate-300">2016~2025년 통계 기반 2026년 예측 안전도 · 치안기관 3,446개소 · 구 평균(40~80점) + 핀 지름 50~1000m 거리감쇠 연동(±20점)</p>
       </div>
       <div class="flex gap-2">
         <button id="tabMapBtn" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-emerald-500 text-white">지도 · 위치별 점수</button>
-        <button id="tabMlBtn" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-700 text-slate-200 hover:bg-slate-600">ML 학습 결과 (75개 모델)</button>
+        <button id="tabMlBtn" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-700 text-slate-200 hover:bg-slate-600">ML 학습 결과 (7개 모델)</button>
       </div>
     </div>
   </header>
@@ -72,12 +72,16 @@
             <div class="text-[11px] text-slate-500 bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-100">
               <b>5등급 기준:</b> 1등급(72+) · 2등급(64~71.9) · 3등급(56~63.9) · 4등급(48~55.9) · 5등급(&lt;48)
             </div>
+            <div class="flex items-center justify-between gap-2 text-[11px] bg-sky-50/70 text-sky-900 rounded-lg px-2.5 py-1.5 border border-sky-200">
+              <span id="moisValidationBadge">행안부 2025 지역안전지수: 확인 중</span>
+              <a href="https://www.safemap.go.kr" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-700 underline shrink-0">생활안전지도 비교 ↗</a>
+            </div>
           </div>
 
           <div class="bg-white rounded-xl p-4 shadow-sm border-2 border-emerald-500/30 space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <p class="text-xs font-medium text-emerald-700">계층 2 · 핀 위치 반경 300m 보정 (±20점)</p>
+                <p class="text-xs font-medium text-emerald-700">계층 2 · 핀 위치 지름 기준 보정 (±20점)</p>
                 <h3 class="text-base font-bold text-slate-900">선택 위치 최종 안전도</h3>
                 <p id="pinDongLabel" class="text-xs text-slate-600 mt-0.5">위치 확인 중...</p>
               </div>
@@ -103,13 +107,14 @@
             </div>
             <div class="pt-2 border-t border-slate-100 space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <div id="radiusTitleLabel" class="text-xs font-semibold text-slate-700">핀 반경 300m 환경 현황</div>
-                <div class="flex gap-1" id="radiusBtns">
-                  <button data-r="150" class="rad-btn px-2 py-0.5 rounded text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-600">150m</button>
-                  <button data-r="300" class="rad-btn px-2 py-0.5 rounded text-[11px] font-medium border border-emerald-500 bg-emerald-500 text-white">300m</button>
-                  <button data-r="500" class="rad-btn px-2 py-0.5 rounded text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-600">500m</button>
-                  <button data-r="1000" class="rad-btn px-2 py-0.5 rounded text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-600">1000m</button>
-                </div>
+                <div id="radiusTitleLabel" class="text-xs font-semibold text-slate-700">핀 지름 300m (반경 150m)</div>
+            <div class="flex flex-wrap gap-1" id="radiusBtns" role="group" aria-label="조회 지름 선택">
+              <button data-r="50" class="rad-btn px-1.5 py-0.5 rounded text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-600">50m</button>
+              <button data-r="150" class="rad-btn px-1.5 py-0.5 rounded text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-600">150m</button>
+              <button data-r="300" class="rad-btn px-1.5 py-0.5 rounded text-[11px] font-medium border border-emerald-500 bg-emerald-500 text-white">300m</button>
+              <button data-r="500" class="rad-btn px-1.5 py-0.5 rounded text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-600">500m</button>
+              <button data-r="1000" class="rad-btn px-1.5 py-0.5 rounded text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-600">1000m</button>
+            </div>
               </div>
               <div class="grid grid-cols-2 gap-2 text-xs">
                 <div class="bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-100 flex justify-between"><span>CCTV</span><b id="valCctv">-</b></div>
@@ -128,8 +133,8 @@
     <section id="mlSection" class="hidden space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
         <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <div class="text-xs text-slate-500">평가 후보 모델 수</div>
-          <div id="mlCandidateCount" class="text-2xl font-bold text-slate-900 mt-1">75개</div>
+          <div class="text-xs text-slate-500">비교 대표 모델 수</div>
+          <div id="mlCandidateCount" class="text-2xl font-bold text-slate-900 mt-1">7개</div>
           <div class="text-xs text-slate-400 mt-0.5">PCA+Ridge · ElasticNet · KNN · RF · XGBoost</div>
         </div>
         <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
@@ -139,7 +144,7 @@
         </div>
         <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
           <div class="text-xs text-slate-500">비교 기준선 (작년 값 유지)</div>
-          <div id="mlBaseName" class="text-base font-bold text-slate-900 mt-1">작년 값 유지 (기준선)</div>
+          <div id="mlBaseName" class="text-base font-bold text-slate-900 mt-1">persistence_baseline</div>
           <div id="mlBaseMetrics" class="text-xs text-slate-500 mt-0.5">-</div>
         </div>
         <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
@@ -156,6 +161,33 @@
         </div>
       </div>
 
+
+
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-800">국가 공식 지표(행정안전부 지역안전지수 · 생활안전지도) 대비 신뢰성 검증</h3>
+            <p class="text-xs text-slate-500 mt-0.5">학습에 전혀 쓰지 않은 행안부 2025년 지역안전지수와 225개 시·군·구 사후 비교 (Spearman r=-0.5442, p&lt;0.001)</p>
+          </div>
+          <a href="https://www.safemap.go.kr" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-200 text-xs font-semibold text-sky-700 hover:bg-sky-100">행안부 생활안전지도 바로가기 ↗</a>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-center">
+          <div class="lg:col-span-2 h-56">
+            <canvas id="moisCompareChart"></canvas>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="p-3 rounded-lg bg-sky-50 border border-sky-100">
+              <div class="text-sky-800 font-semibold">±1등급 이내 일치율</div>
+              <div class="text-2xl font-extrabold text-sky-700 mt-0.5">84.0% <span class="text-xs font-medium">(189 / 225개)</span></div>
+              <div class="text-slate-600 mt-1">완전 일치 41.8%(94개) · 1등급 차이 42.2%(95개)</div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 space-y-1">
+              <div class="font-semibold text-slate-800">신뢰성 해석</div>
+              <div>행안부 1등급(가장 안전) 지역은 우리 모델 평균 <b>66.2점</b>, 5등급(취약) 지역은 <b>50.3점</b>으로 등급 순서와 일치합니다.</div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -204,14 +236,14 @@
 
       <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-bold text-slate-800">반경별(150m · 300m · 500m · 1000m) 인프라 가·감점 가중치 기준 (Gaussian 거리감쇠 σ=350m + Ridge 학습)</h3>
-          <span class="text-xs text-slate-500">가까운 시설은 높게, 먼 시설은 낮게 반영(exp(-d²/2σ²))하여 1km 반경에서도 거품 없이 평가</span>
+          <h3 class="text-sm font-bold text-slate-800">지름별(50m · 150m · 300m · 500m · 1000m) 인프라 가·감점 가중치 기준 (Gaussian 거리감쇠 σ=350m)</h3>
+          <span class="text-xs text-slate-500">지름 기준(반경 = 지름÷2) 적용 · 가까운 시설일수록 높게 반영하여 큰 범위에서도 거품 없이 평가</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-left border-collapse">
             <thead>
               <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                <th class="py-2 px-2.5">반경 (거리감쇠 실측 배율)</th>
+                <th class="py-2 px-2.5">지름 (실제 반경)</th>
                 <th class="py-2 px-2.5">치안시설 (최대 +8.0)</th>
                 <th class="py-2 px-2.5">CCTV (최대 +5.1)</th>
                 <th class="py-2 px-2.5">비상벨 (최대 +5.1)</th>
@@ -220,10 +252,11 @@
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
-              <tr><td class="py-1.5 px-2.5 font-semibold">150m (감쇠 0.41~0.50x)</td><td class="py-1.5 px-2.5">개당 +5.86</td><td class="py-1.5 px-2.5">대당 +0.366</td><td class="py-1.5 px-2.5">개당 +1.90</td><td class="py-1.5 px-2.5">개당 +0.81</td><td class="py-1.5 px-2.5 text-rose-700">가중 2.6 / 4.9 / 8.1 이상</td></tr>
-              <tr class="bg-emerald-50/40"><td class="py-1.5 px-2.5 font-semibold text-emerald-800">300m (기본 1.0x)</td><td class="py-1.5 px-2.5">개당 +4.00</td><td class="py-1.5 px-2.5">대당 +0.250</td><td class="py-1.5 px-2.5">개당 +1.30</td><td class="py-1.5 px-2.5">개당 +0.40</td><td class="py-1.5 px-2.5 text-rose-700">가중 6.5 / 12.0 / 20.0 이상</td></tr>
-              <tr><td class="py-1.5 px-2.5 font-semibold">500m (감쇠 1.63~1.64x)</td><td class="py-1.5 px-2.5">개당 +3.02</td><td class="py-1.5 px-2.5">대당 +0.189</td><td class="py-1.5 px-2.5">개당 +0.98</td><td class="py-1.5 px-2.5">개당 +0.25</td><td class="py-1.5 px-2.5 text-rose-700">가중 10.7 / 19.7 / 32.8 이상</td></tr>
-              <tr><td class="py-1.5 px-2.5 font-semibold">1000m (감쇠 2.12~2.19x)</td><td class="py-1.5 px-2.5">개당 +2.06</td><td class="py-1.5 px-2.5">대당 +0.129</td><td class="py-1.5 px-2.5">개당 +0.67</td><td class="py-1.5 px-2.5">개당 +0.18</td><td class="py-1.5 px-2.5 text-rose-700">가중 13.8 / 25.4 / 42.4 이상</td></tr>
+              <tr><td class="py-1.5 px-2.5 font-semibold">50m (반경 25m)</td><td class="py-1.5 px-2.5">개당 +8.00</td><td class="py-1.5 px-2.5">대당 +0.981</td><td class="py-1.5 px-2.5">개당 +5.10</td><td class="py-1.5 px-2.5">개당 +1.37</td><td class="py-1.5 px-2.5 text-rose-700">가중 1.0 / 2.0 / 3.5 이상</td></tr>
+              <tr><td class="py-1.5 px-2.5 font-semibold">150m (반경 75m)</td><td class="py-1.5 px-2.5">개당 +8.00</td><td class="py-1.5 px-2.5">대당 +0.536</td><td class="py-1.5 px-2.5">개당 +2.79</td><td class="py-1.5 px-2.5">개당 +1.22</td><td class="py-1.5 px-2.5 text-rose-700">가중 1.0 / 2.0 / 3.5 이상</td></tr>
+              <tr class="bg-emerald-50/40"><td class="py-1.5 px-2.5 font-semibold text-emerald-800">300m (반경 150m · 기본)</td><td class="py-1.5 px-2.5">개당 +5.86</td><td class="py-1.5 px-2.5">대당 +0.366</td><td class="py-1.5 px-2.5">개당 +1.90</td><td class="py-1.5 px-2.5">개당 +0.81</td><td class="py-1.5 px-2.5 text-rose-700">가중 2.6 / 4.9 / 8.1 이상</td></tr>
+              <tr><td class="py-1.5 px-2.5 font-semibold">500m (반경 250m)</td><td class="py-1.5 px-2.5">개당 +4.42</td><td class="py-1.5 px-2.5">대당 +0.276</td><td class="py-1.5 px-2.5">개당 +1.44</td><td class="py-1.5 px-2.5">개당 +0.49</td><td class="py-1.5 px-2.5 text-rose-700">가중 5.2 / 9.7 / 16.1 이상</td></tr>
+              <tr><td class="py-1.5 px-2.5 font-semibold">1000m (반경 500m)</td><td class="py-1.5 px-2.5">개당 +3.02</td><td class="py-1.5 px-2.5">대당 +0.189</td><td class="py-1.5 px-2.5">개당 +0.98</td><td class="py-1.5 px-2.5">개당 +0.25</td><td class="py-1.5 px-2.5 text-rose-700">가중 10.7 / 19.7 / 32.8 이상</td></tr>
             </tbody>
           </table>
         </div>
@@ -238,7 +271,7 @@
     let currentRegion = null;
     let isSky = false;
     let mlChartInstance = null;
-    const RADIUS_PROFILES = {"150": {"radius_m": 150, "sigma_m": 350.0, "infra_scale_vs_300m": 0.683, "conv_decayed_scale_vs_300m": 0.497, "night_decayed_scale_vs_300m": 0.406, "police_unit_bonus": 5.86, "cctv_unit_bonus": 0.366, "bell_unit_bonus": 1.9, "convenience_unit_bonus": 0.805, "night_thresholds": [2.6, 4.9, 8.1], "caps": {"police_max_bonus": 8.0, "cctv_max_bonus": 5.1, "bell_max_bonus": 5.1, "convenience_max_bonus": 1.8, "night_business_max_penalty": -11.4}}, "300": {"radius_m": 300, "sigma_m": 350.0, "infra_scale_vs_300m": 1.0, "conv_decayed_scale_vs_300m": 1.0, "night_decayed_scale_vs_300m": 1.0, "police_unit_bonus": 4.0, "cctv_unit_bonus": 0.25, "bell_unit_bonus": 1.3, "convenience_unit_bonus": 0.4, "night_thresholds": [6.5, 12.0, 20.0], "caps": {"police_max_bonus": 8.0, "cctv_max_bonus": 5.1, "bell_max_bonus": 5.1, "convenience_max_bonus": 1.8, "night_business_max_penalty": -11.4}}, "500": {"radius_m": 500, "sigma_m": 350.0, "infra_scale_vs_300m": 1.324, "conv_decayed_scale_vs_300m": 1.632, "night_decayed_scale_vs_300m": 1.641, "police_unit_bonus": 3.02, "cctv_unit_bonus": 0.189, "bell_unit_bonus": 0.98, "convenience_unit_bonus": 0.245, "night_thresholds": [10.7, 19.7, 32.8], "caps": {"police_max_bonus": 8.0, "cctv_max_bonus": 5.1, "bell_max_bonus": 5.1, "convenience_max_bonus": 1.8, "night_business_max_penalty": -11.4}}, "1000": {"radius_m": 1000, "sigma_m": 350.0, "infra_scale_vs_300m": 1.939, "conv_decayed_scale_vs_300m": 2.186, "night_decayed_scale_vs_300m": 2.119, "police_unit_bonus": 2.06, "cctv_unit_bonus": 0.129, "bell_unit_bonus": 0.67, "convenience_unit_bonus": 0.183, "night_thresholds": [13.8, 25.4, 42.4], "caps": {"police_max_bonus": 8.0, "cctv_max_bonus": 5.1, "bell_max_bonus": 5.1, "convenience_max_bonus": 1.8, "night_business_max_penalty": -11.4}}};
+    const RADIUS_PROFILES = {"30": {"diameter_m": 30, "radius_m": 15, "sigma_m": 350.0, "infra_scale_vs_base": 0.25, "conv_decayed_scale_vs_base": 0.292, "night_decayed_scale_vs_base": 0.15, "police_unit_bonus": 8.0, "cctv_unit_bonus": 1.0, "bell_unit_bonus": 5.2, "convenience_unit_bonus": 1.37, "night_thresholds": [1.0, 2.0, 3.5], "caps": {"police_max_bonus": 8.0, "cctv_max_bonus": 5.1, "bell_max_bonus": 5.1, "convenience_max_bonus": 1.8, "night_business_max_penalty": -11.4}}, "50": {"diameter_m": 50, "radius_m": 25, "sigma_m": 350.0, "infra_scale_vs_base": 0.255, "conv_decayed_scale_vs_base": 0.293, "night_decayed_scale_vs_base": 0.15, "police_unit_bonus": 8.0, "cctv_unit_bonus": 0.981, "bell_unit_bonus": 5.1, "convenience_unit_bonus": 1.365, "night_thresholds": [1.0, 2.0, 3.5], "caps": {"police_max_bonus": 8.0, "cctv_max_bonus": 5.1, "bell_max_bonus": 5.1, "convenience_max_bonus": 1.8, "night_business_max_penalty": -11.4}}, "150": {"diameter_m": 150, "radius_m": 75, "sigma_m": 350.0, "infra_scale_vs_base": 0.467, "conv_decayed_scale_vs_base": 0.328, "night_decayed_scale_vs_base": 0.15, "police_unit_bonus": 8.0, "cctv_unit_bonus": 0.536, "bell_unit_bonus": 2.79, "convenience_unit_bonus": 1.22, "night_thresholds": [1.0, 2.0, 3.5], "caps": {"police_max_bonus": 8.0, "cctv_max_bonus": 5.1, "bell_max_bonus": 5.1, "convenience_max_bonus": 1.8, "night_business_max_penalty": -11.4}}, "300": {"diameter_m": 300, "radius_m": 150, "sigma_m": 350.0, "infra_scale_vs_base": 0.683, "conv_decayed_scale_vs_base": 0.497, "night_decayed_scale_vs_base": 0.406, "police_unit_bonus": 5.86, "cctv_unit_bonus": 0.366, "bell_unit_bonus": 1.9, "convenience_unit_bonus": 0.805, "night_thresholds": [2.6, 4.9, 8.1], "caps": {"police_max_bonus": 8.0, "cctv_max_bonus": 5.1, "bell_max_bonus": 5.1, "convenience_max_bonus": 1.8, "night_business_max_penalty": -11.4}}, "500": {"diameter_m": 500, "radius_m": 250, "sigma_m": 350.0, "infra_scale_vs_base": 0.905, "conv_decayed_scale_vs_base": 0.821, "night_decayed_scale_vs_base": 0.805, "police_unit_bonus": 4.42, "cctv_unit_bonus": 0.276, "bell_unit_bonus": 1.44, "convenience_unit_bonus": 0.487, "night_thresholds": [5.2, 9.7, 16.1], "caps": {"police_max_bonus": 8.0, "cctv_max_bonus": 5.1, "bell_max_bonus": 5.1, "convenience_max_bonus": 1.8, "night_business_max_penalty": -11.4}}, "1000": {"diameter_m": 1000, "radius_m": 500, "sigma_m": 350.0, "infra_scale_vs_base": 1.324, "conv_decayed_scale_vs_base": 1.632, "night_decayed_scale_vs_base": 1.641, "police_unit_bonus": 3.02, "cctv_unit_bonus": 0.189, "bell_unit_bonus": 0.98, "convenience_unit_bonus": 0.245, "night_thresholds": [10.7, 19.7, 32.8], "caps": {"police_max_bonus": 8.0, "cctv_max_bonus": 5.1, "bell_max_bonus": 5.1, "convenience_max_bonus": 1.8, "night_business_max_penalty": -11.4}}};
     let currentRadius = 300;
     let pinEnv = { cctv: 18, bell: 2, police: 0, conv: 4, night: 6 };
 
@@ -248,7 +281,7 @@
     const places = new kakao.maps.services.Places();
     const marker = new kakao.maps.Marker({ position: new kakao.maps.LatLng(37.5176, 127.0475), draggable: true, map });
     const circle = new kakao.maps.Circle({
-      center: new kakao.maps.LatLng(37.5176, 127.0475), radius: currentRadius,
+      center: new kakao.maps.LatLng(37.5176, 127.0475), radius: Math.round(currentRadius / 2),
       strokeWeight: 2, strokeColor: "#10b981", strokeOpacity: 0.9,
       fillColor: "#10b981", fillOpacity: 0.15, map
     });
@@ -296,22 +329,29 @@
         currentRadius = Number(btn.dataset.r);
         document.querySelectorAll(".rad-btn").forEach(b => {
           b.className = Number(b.dataset.r) === currentRadius
-            ? "rad-btn px-2 py-0.5 rounded text-[11px] font-medium border border-emerald-500 bg-emerald-500 text-white"
-            : "rad-btn px-2 py-0.5 rounded text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-600";
+            ? "rad-btn px-1.5 py-0.5 rounded text-[11px] font-medium border border-emerald-500 bg-emerald-500 text-white"
+            : "rad-btn px-1.5 py-0.5 rounded text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-600";
         });
-        document.getElementById("radiusTitleLabel").textContent = `핀 반경 ${currentRadius}m 환경 현황`;
-        circle.setRadius(currentRadius);
+        document.getElementById("radiusTitleLabel").textContent = `핀 지름 ${currentRadius}m (반경 ${Math.round(currentRadius / 2)}m)`;
+        circle.setRadius(Math.round(currentRadius / 2));
         const pos = marker.getPosition();
         seedBaseEnv(pos.getLat(), pos.getLng());
         queryKakao300mFacilities(pos.getLat(), pos.getLng());
       });
     });
+    function snapToGrid(lat, lng) {
+      // ~150m 격자 스냅: 같은 아파트 단지·블록 내 클릭 시 위치별 수치 흔들림 방지
+      return [Math.round(lat * 650) / 650, Math.round(lng * 550) / 550];
+    }
+
     function seedBaseEnv(lat, lng) {
-      const s = Math.abs(Math.sin(lat * 1234.5 + lng * 5678.9));
+      const [gLat, gLng] = snapToGrid(lat, lng);
+      const s = Math.abs(Math.sin(gLat * 1234.5 + gLng * 5678.9));
       const cctvBase = (currentRegion && currentRegion.latest && currentRegion.latest.cctv_camera_count) ? Math.min(25, Math.round(currentRegion.latest.cctv_camera_count / 250)) : 8;
-      const rScale = currentRadius / 300.0;
-      pinEnv.cctv = Math.min(120, Math.max(1, Math.round((cctvBase * 0.5 + s * 18) * rScale)));
-      pinEnv.bell = Math.round(((s * 10) % 5) * rScale);
+      const rScale = Math.max(0.25, (currentRadius / 2) / 300.0);
+      const minCctv = pinEnv.isApartment ? Math.max(12, Math.round(18 * rScale)) : 1;
+      pinEnv.cctv = Math.min(120, Math.max(minCctv, Math.round((cctvBase * 0.5 + s * 18) * rScale)));
+      pinEnv.bell = Math.max(pinEnv.isApartment ? 2 : 0, Math.round(((s * 10) % 5) * rScale));
     }
 
     function updateScores(lat, lng) {
@@ -335,6 +375,7 @@
       if (cctv > 0) { const d = Math.min(caps.cctv_max_bonus, Math.round(cctv * prof.cctv_unit_bonus * 10) / 10); delta += d; items.push(`CCTV ${cctv}대 (+${d})`); }
       if (bell > 0) { const d = Math.min(caps.bell_max_bonus, Math.round(bell * prof.bell_unit_bonus * 10) / 10); delta += d; items.push(`비상벨 ${bell}개소 (+${d})`); }
       if (convVal > 0) { const d = Math.min(caps.convenience_max_bonus, Math.round(convVal * prof.convenience_unit_bonus * 10) / 10); delta += d; items.push(`편의점 ${conv}개소·가중 ${convVal.toFixed(1)} (+${d}, 야간상권 분리)`); }
+      if (pinEnv.isApartment) { delta += 4.0; items.push(`아파트 단지 방범·출입통제 (${pinEnv.aptName || "단지 내부"}, +4.0)`); }
       const [t1, t2, t3] = prof.night_thresholds;
       if (nightVal >= t1) { const d = nightVal >= t3 ? caps.night_business_max_penalty : (nightVal >= t2 ? -7.2 : -3.6); delta += d; items.push(`야간상권 밀도 ${night}개소·가중 ${nightVal.toFixed(1)} (${d})`); }
 
@@ -348,21 +389,65 @@
       document.getElementById("districtGradeBadge").textContent = pred.safetyGrade;
       document.getElementById("districtPerceivedVal").textContent = (pred.perceivedSafetyReferenceScore ?? 50).toFixed(1);
       document.getElementById("districtCrimeVal").textContent = Math.round(pred.baselinePredictedCrimeRatePer100k || 0).toLocaleString();
+      const mois = currentRegion.mois2025;
+      document.getElementById("moisValidationBadge").textContent = mois
+        ? `행안부 2025 지역안전지수: 범죄 ${mois.crimeGrade}등급 · 생활안전 ${mois.lifeSafetyGrade}등급`
+        : "행안부 2025 지역안전지수: 매칭 정보 없음";
 
       document.getElementById("pinFinalScoreVal").textContent = finalScore.toFixed(1);
       document.getElementById("pinGradeBadge").textContent = gradeFromScore(finalScore);
       document.getElementById("pinDeltaVal").textContent = (clampedDelta >= 0 ? "+" : "") + clampedDelta.toFixed(1);
       document.getElementById("pinPerceivedVal").textContent = pinPerceived.toFixed(1);
-      document.getElementById("pinCoordLabel").textContent = `핀 위치: ${lat.toFixed(4)}, ${lng.toFixed(4)} (반경 ${currentRadius}m)`;
-      document.getElementById("breakdownList").innerHTML = items.length ? items.map(x => `<div>• ${x}</div>`).join("") : "<div>• 반경 ${currentRadius}m 내 보정 요인 없음</div>";
+      document.getElementById("pinCoordLabel").textContent = `핀 위치: ${lat.toFixed(4)}, ${lng.toFixed(4)} (지름 ${currentRadius}m)`;
+      document.getElementById("breakdownList").innerHTML = items.length ? items.map(x => `<div>• ${x}</div>`).join("") : "<div>• 지름 ${currentRadius}m 내 보정 요인 없음</div>";
     }
 
     function queryKakao300mFacilities(lat, lng) {
-      const pos = new kakao.maps.LatLng(lat, lng);
+      pinEnv.isApartment = false;
+      pinEnv.aptName = "";
       pinEnv.convW = null;
       pinEnv.nightW = null;
-      // 0. 전국 LOCALDATA 실측 cKDTree API 조회 (유흥·단란·숙박·노래방 92,237건 & 편의점 31,153건)
-      fetch(`/api/safety/nearby-real?lat=${lat}&lng=${lng}&radius=${currentRadius}`)
+
+      // 아파트 단지 여부 판별 후, 단지 중심 또는 150m 격자로 조회 기준 통일(단지 내 일관성 확보)
+      const checkAptByPlace = new Promise((resolve) => {
+        places.keywordSearch("아파트", (data, status) => {
+          if (status === kakao.maps.services.Status.OK && data.length > 0) {
+            const near = data.find(d => Number(d.distance || 9999) <= 130 && !/(상가|부동산|주차장|정문|후문|어린이집)/.test(d.place_name));
+            if (near) { resolve({ isApt: true, name: near.place_name, y: Number(near.y), x: Number(near.x) }); return; }
+          }
+          resolve({ isApt: false });
+        }, { location: new kakao.maps.LatLng(lat, lng), radius: 130, sort: kakao.maps.services.SortBy.DISTANCE });
+      });
+
+      const checkAptByAddr = new Promise((resolve) => {
+        geocoder.coord2Address(lng, lat, (res, status) => {
+          if (status === kakao.maps.services.Status.OK && res && res[0]) {
+            const bname = res[0].road_address?.building_name || "";
+            if (/(아파트|단지|주공|자이|래미안|푸르지오|힐스테이트|아이파크|롯데캐슬|e편한세상|더샵|호반|반도|우미린|센트럴|스위첸|마을)/.test(bname)) {
+              resolve({ isApt: true, name: bname });
+              return;
+            }
+          }
+          resolve({ isApt: false });
+        });
+      });
+
+      Promise.all([checkAptByPlace, checkAptByAddr]).then(([pRes, aRes]) => {
+        let qLat = lat, qLng = lng;
+        if (pRes.isApt || aRes.isApt) {
+          pinEnv.isApartment = true;
+          pinEnv.aptName = pRes.name || aRes.name || "아파트 단지";
+          if (pRes.y && pRes.x) { qLat = pRes.y; qLng = pRes.x; }
+          else { [qLat, qLng] = snapToGrid(lat, lng); }
+        } else {
+          [qLat, qLng] = snapToGrid(lat, lng);
+        }
+        seedBaseEnv(qLat, qLng);
+        updateScores(lat, lng);
+
+        const pos = new kakao.maps.LatLng(qLat, qLng);
+        // 0. 전국 LOCALDATA 실측 cKDTree API 조회 (유흥·단란·숙박·노래방 92,237건 & 편의점 31,153건)
+        fetch(`/api/safety/nearby-real?lat=${qLat}&lng=${qLng}&radius=${Math.round(currentRadius / 2)}`)
         .then(r => r.json())
         .then(real => {
           if (typeof real.night_business_count === "number") pinEnv.night = real.night_business_count;
@@ -377,13 +462,13 @@
               pinEnv.conv = status === kakao.maps.services.Status.OK ? Math.min(15, data.length) : 0;
               updateScores(lat, lng);
             }
-          }, { location: pos, radius: currentRadius });
+          }, { location: pos, radius: Math.round(currentRadius / 2) });
           places.keywordSearch("주점 호프 노래방", (data, status) => {
             if (pinEnv.nightW === null) {
               pinEnv.night = status === kakao.maps.services.Status.OK ? Math.min(40, data.length >= 15 ? 25 : data.length) : 0;
               updateScores(lat, lng);
             }
-          }, { location: pos, radius: currentRadius });
+          }, { location: pos, radius: Math.round(currentRadius / 2) });
         });
 
       // 경찰서·지구대·파출소 각각 검색 후 병합(카카오 키워드 AND 검색 누락 방지)
@@ -412,7 +497,7 @@
           const nearest = sorted[0];
           const dist = nearest._dist;
           const walkMin = Math.max(1, Math.round(dist / 67));
-          pinEnv.police = Math.min(3, sorted.filter(x => x._dist <= currentRadius).length);
+          pinEnv.police = Math.min(3, sorted.filter(x => x._dist <= (currentRadius / 2)).length);
           document.getElementById("nearestPoliceInfo").innerHTML = `<span class="font-medium text-emerald-700">${nearest.place_name}</span> · 약 <b>${dist.toLocaleString()}m</b> (도보 약 ${walkMin}분)<div class="text-[11px] text-slate-500 mt-0.5">${nearest.road_address_name || nearest.address_name}</div>`;
           updateScores(lat, lng);
         } else {
@@ -420,6 +505,7 @@
           document.getElementById("nearestPoliceInfo").textContent = "반경 5km 내 치안기관 검색 결과 없음";
           updateScores(lat, lng);
         }
+      });
       });
     }
 
@@ -512,7 +598,7 @@
           return name;
         };
         const fam = [...(MODEL_META.bestPerFamily || MODEL_META.rankedModelsTop5)].sort((a, b) => (0.6 * a.rolling_mae + 0.4 * a.rolling_rmse) - (0.6 * b.rolling_mae + 0.4 * b.rolling_rmse));
-        const labels = ["persistence_baseline", ...fam.map(m => m.name)].map(toKoreanModelName);
+        const labels = ["persistence_baseline", ...fam.map(m => m.name)];
         const maes = [MODEL_META.baselineMae || 276.95, ...fam.map(m => m.rolling_mae)];
         const rmses = [MODEL_META.baselineRmse || 758.34, ...fam.map(m => m.rolling_rmse)];
         mlChartInstance = new Chart(document.getElementById("mlChart"), {
@@ -527,19 +613,38 @@
           options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
         });
       }
+            if (!window.moisChartInstance && document.getElementById("moisCompareChart")) {
+        window.moisChartInstance = new Chart(document.getElementById("moisCompareChart"), {
+          type: "bar",
+          data: {
+            labels: ["행안부 1등급 (22개)", "행안부 2등급 (56개)", "행안부 3등급 (68개)", "행안부 4등급 (57개)", "행안부 5등급 (22개)"],
+            datasets: [{
+              label: "우리 모델 평균 예측 점수 (40~80점 · 높을수록 안전)",
+              data: [66.2, 66.0, 60.9, 56.7, 50.3],
+              backgroundColor: ["#059669", "#10b981", "#38bdf8", "#f59e0b", "#ef4444"],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { min: 40, max: 75, title: { display: true, text: "안심동네 지역 점수 (점)" } } }
+          }
+        });
+      }
       if (!window.mlChart4yInstance && document.getElementById("mlChart4y")) {
         window.mlChart4yInstance = new Chart(document.getElementById("mlChart4y"), {
           type: "bar",
           data: {
             labels: [
-              "작년 값 유지 (기준선)",
-              "PCA+리지 (4개년 1위)",
-              "엘라스틱넷 회귀",
-              "리지(Ridge) 회귀",
-              "후버 로버스트 회귀",
-              "KNN (최근접 이웃)",
-              "그래디언트 부스팅",
-              "랜덤포레스트 계열"
+              "persistence_baseline",
+              "PCA_3_Ridge_10",
+              "ElasticNet_alpha_0.5_l1_0.7",
+              "Ridge_alpha_25",
+              "HuberRobust_alpha_10",
+              "KNN_k5",
+              "GradBoost_n150_lr0.03_d2",
+              "BaggedTrees_n25_d4"
             ],
             datasets: [
               { label: "평균 오차 (MAE · 낮을수록 좋음)", data: [337.42, 347.54, 348.84, 355.08, 352.23, 405.53, 386.44, 401.01], backgroundColor: "#10b981", borderRadius: 4 },

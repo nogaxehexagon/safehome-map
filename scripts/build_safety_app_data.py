@@ -84,6 +84,15 @@ def main() -> None:
 
     rules = json.loads(RULES_JSON.read_text(encoding="utf-8")) if RULES_JSON.exists() else {}
     metrics = json.loads(METRICS_JSON.read_text(encoding="utf-8")) if METRICS_JSON.exists() else {}
+    mois_by_code = {}
+    ext_csv = DATA_DIR / "safety_external_validation_2025.csv"
+    if ext_csv.exists():
+        with ext_csv.open(encoding="utf-8-sig", newline="") as handle:
+            for er in csv.DictReader(handle):
+                mois_by_code[er["region_code"][:5]] = {
+                    "crimeGrade": int(er["mois_2025_crime_grade"]),
+                    "lifeSafetyGrade": int(er["mois_2025_life_safety_grade"]),
+                }
 
     history: dict[str, list[dict]] = defaultdict(list)
     for row in rows:
@@ -101,6 +110,7 @@ def main() -> None:
             "latestYear": latest["year"],
             "latest": latest,
             "prediction2026": pred_by_code.get(code),
+            "mois2025": mois_by_code.get(code),
             "history": records,
         })
 

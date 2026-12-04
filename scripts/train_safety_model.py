@@ -54,6 +54,7 @@ def num(value: str) -> float:
         return float('nan')
 
 
+# [데이터 로드] 학습 피처(14개)와 다음 해 범죄율 정답 불러오기
 def load():
     with DATA.open(encoding='utf-8-sig', newline='') as f:
         rows = list(csv.DictReader(f))
@@ -74,6 +75,7 @@ def load():
     return X_arr[keep], y_arr[keep], yr_arr[keep], [m for m, k in zip(meta, keep) if k]
 
 
+# [전처리] 결측값 중앙값 대체 + 결측 여부(0/1) 표시 + 표준화
 class MedianIndicatorStandardizer:
     def __init__(self, scale: bool = True):
         self.scale = scale
@@ -106,6 +108,7 @@ class MedianIndicatorStandardizer:
         return X_full
 
 
+# [선형 계열 3종] Ridge · ElasticNet · Huber 로버스트 회귀 모델
 class LinearSafetyModel:
     def __init__(self, kind: str, alpha: float, l1_ratio: float = 0.0, max_iter: int = 5000, tol: float = 1e-6):
         self.kind = kind
@@ -180,6 +183,7 @@ class LinearSafetyModel:
 
 
 @dataclass
+# [트리 구조] 결정트리 분기 노드
 class TreeNode:
     feature: int = -1
     threshold: float = 0.0
@@ -188,6 +192,7 @@ class TreeNode:
     right: 'TreeNode | None' = None
 
 
+# [부스팅용 기본 트리] L2 규제(XGBoost 방식) 적용 회귀 트리
 class SimpleRegTree:
     def __init__(self, max_depth: int = 3, min_samples_leaf: int = 10, l2: float = 1.0):
         self.max_depth = max_depth
@@ -253,6 +258,7 @@ class SimpleRegTree:
         return np.array([self._pred_one(x, self.root) for x in X], dtype=float)
 
 
+# [부스팅 모델] 그래디언트 부스팅 (10개년 최종 1위)
 class SimpleGradientBoosting:
     def __init__(self, n_estimators: int = 80, learning_rate: float = 0.05, max_depth: int = 3, l2: float = 1.0):
         self.n_estimators = n_estimators
@@ -283,6 +289,7 @@ class SimpleGradientBoosting:
         return pred
 
 
+# [배깅 모델] 랜덤포레스트 계열 (Bagged Trees)
 class BaggedTreesModel:
     def __init__(self, n_trees: int = 25, max_depth: int = 4, seed: int = 42):
         self.n_trees = n_trees
@@ -310,6 +317,7 @@ class BaggedTreesModel:
 
 
 
+# [거리 기반 모델] KNN 최근접 이웃 회귀
 class KNNRegressorModel:
     def __init__(self, k: int = 5):
         self.k = k
@@ -333,6 +341,7 @@ class KNNRegressorModel:
         return (w * self.y_train[idx]).sum(axis=1) / w.sum(axis=1)
 
 
+# [차원축소 모델] PCA 주성분 압축 + Ridge 회귀 (4개년 1위)
 class PCARidgeModel:
     def __init__(self, n_components: int = 5, alpha: float = 10.0):
         self.n_components = n_components
@@ -369,6 +378,7 @@ def score(y_true, y_pred):
     }
 
 
+# [시계열 검증] 과거 연도만 학습해 다음 해를 맞히는 롤링 검증
 def rolling_evaluate(name, factory, X, y, years):
     predictions, per_year = [], []
     for validation_year in [2018, 2019, 2020, 2021, 2022, 2023, 2024]:
@@ -389,6 +399,7 @@ def rolling_evaluate(name, factory, X, y, years):
     return {'name': name, 'overall': overall, 'per_year': per_year}, predictions
 
 
+# [비교 기준선] 작년 범죄율을 그대로 내년 예측값으로 쓰는 기준선
 def persistence_evaluate(X, y, years):
     predictions, per_year = [], []
     for validation_year in [2018, 2019, 2020, 2021, 2022, 2023, 2024]:
