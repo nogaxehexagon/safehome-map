@@ -427,13 +427,13 @@
       const checkAptByAddr = new Promise((resolve) => {
         geocoder.coord2Address(lng, lat, (res, status) => {
           if (status === kakao.maps.services.Status.OK && res && res[0]) {
-            const bname = res[0].road_address?.building_name || "";
-            const isCommercial = /(상가|빌딩|타워|프라자|오피스텔|모텔|호텔|주점|병원|의원|학교|마트|백화점|공장|창고|주차장)/.test(bname);
+            const bname = (res[0].road_address?.building_name || "").trim();
             const isAptName = /(아파트|단지|주공|자이|래미안|푸르지오|힐스테이트|아이파크|롯데캐슬|e편한세상|더샵|호반|반도|우미린|센트럴|스위첸|마을|\d{3}동)/.test(bname);
-            resolve({ isApt: !isCommercial && isAptName, isCommercial, name: bname });
+            const isNonAptBldg = bname.length > 0 && !isAptName;
+            resolve({ isApt: isAptName, isNonAptBldg, name: bname });
             return;
           }
-          resolve({ isApt: false, isCommercial: false });
+          resolve({ isApt: false, isNonAptBldg: false });
         });
       });
 
@@ -442,7 +442,8 @@
       pinEnv.aptNote = "";
       Promise.all([checkAptByPlace, checkAptByAddr]).then(([pRes, aRes]) => {
         let qLat = lat, qLng = lng;
-        const matchedApt = aRes.isApt || (pRes.isApt && !aRes.isCommercial && pRes.dist <= 260);
+        // 건물명이 아파트이거나, 건물명이 없는 단지 내부(85m 이내)일 때만 아파트로 판별
+        const matchedApt = aRes.isApt || (pRes.isApt && !aRes.isNonAptBldg && pRes.dist <= 85);
         if (matchedApt) {
           pinEnv.isApartment = true;
           pinEnv.aptName = pRes.name || aRes.name || "아파트 단지";
