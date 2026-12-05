@@ -371,7 +371,16 @@
       const caps = prof.caps;
       let delta = 0;
       const items = [];
-      if (police > 0) { const d = Math.min(caps.police_max_bonus, Math.round(police * prof.police_unit_bonus * 10) / 10); delta += d; items.push(`치안시설 ${police}개소 (+${d})`); }
+      if (pinEnv.atPoliceStation) {
+        const d = caps.police_max_bonus;
+        delta += d;
+        const extra = police > 1 ? ` 포함 ${police}개소` : "";
+        items.push(`치안기관 위치 (${pinEnv.atPoliceName || "경찰·파출소"}${extra}, +${d.toFixed(1)})`);
+      } else if (police > 0) {
+        const d = Math.min(caps.police_max_bonus, Math.round(police * prof.police_unit_bonus * 10) / 10);
+        delta += d;
+        items.push(`치안시설 ${police}개소 (+${d})`);
+      }
       if (cctv > 0) { const d = Math.min(caps.cctv_max_bonus, Math.round(cctv * prof.cctv_unit_bonus * 10) / 10); delta += d; items.push(`CCTV ${cctv}대 (+${d})`); }
       if (bell > 0) { const d = Math.min(caps.bell_max_bonus, Math.round(bell * prof.bell_unit_bonus * 10) / 10); delta += d; items.push(`비상벨 ${bell}개소 (+${d})`); }
       if (convVal > 0) { const d = Math.min(caps.convenience_max_bonus, Math.round(convVal * prof.convenience_unit_bonus * 10) / 10); delta += d; items.push(`편의점 ${conv}개소·가중 ${convVal.toFixed(1)} (+${d}, 야간상권 분리)`); }
@@ -430,18 +439,23 @@
             const bname = (res[0].road_address?.building_name || "").trim();
             const isAptName = /(아파트|단지|주공|자이|래미안|푸르지오|힐스테이트|아이파크|롯데캐슬|e편한세상|더샵|호반|반도|우미린|센트럴|스위첸|마을|\d{3}동)/.test(bname);
             const isNonAptBldg = bname.length > 0 && !isAptName;
-            resolve({ isApt: isAptName, isNonAptBldg, name: bname });
+            const isPoliceBldg = /(경찰서|지구대|파출소|치안센터)/.test(bname);
+            resolve({ isApt: isAptName, isNonAptBldg, isPoliceBldg, name: bname });
             return;
           }
           resolve({ isApt: false, isNonAptBldg: false });
         });
       });
 
+      pinEnv.atPoliceStation = false;
+      pinEnv.atPoliceName = "";
+      pinEnv.isPoliceBldg = false;
       pinEnv.aptRealCctv = false;
       pinEnv.aptBonus = 4.0;
       pinEnv.aptNote = "";
       Promise.all([checkAptByPlace, checkAptByAddr]).then(([pRes, aRes]) => {
         let qLat = lat, qLng = lng;
+        if (aRes.isPoliceBldg) { pinEnv.isPoliceBldg = true; pinEnv.atPoliceName = aRes.name; }
         // 건물명이 아파트이거나, 건물명이 없는 단지 내부(85m 이내)일 때만 아파트로 판별
         const matchedApt = aRes.isApt || (pRes.isApt && !aRes.isNonAptBldg && pRes.dist <= 30);
         if (matchedApt) {
@@ -529,6 +543,11 @@
           const dist = nearest._dist;
           const walkMin = Math.max(1, Math.round(dist / 67));
           pinEnv.police = Math.min(3, sorted.filter(x => x._dist <= (currentRadius / 2)).length);
+          if (dist <= 40 || pinEnv.isPoliceBldg) {
+            pinEnv.atPoliceStation = true;
+            pinEnv.atPoliceName = nearest.place_name || pinEnv.atPoliceName;
+            pinEnv.police = Math.max(1, pinEnv.police);
+          }
           document.getElementById("nearestPoliceInfo").innerHTML = `<span class="font-medium text-emerald-700">${nearest.place_name}</span> · 약 <b>${dist.toLocaleString()}m</b> (도보 약 ${walkMin}분)<div class="text-[11px] text-slate-500 mt-0.5">${nearest.road_address_name || nearest.address_name}</div>`;
           updateScores(lat, lng);
         } else {
