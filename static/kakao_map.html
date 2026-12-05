@@ -391,7 +391,16 @@
         items.push(`아파트 단지 방범·출입통제 (${pinEnv.aptName || "단지 내부"}${aptNote}, +${aptBonus.toFixed(1)})`);
       }
       const [t1, t2, t3] = prof.night_thresholds;
-      if (nightVal >= t1) { const d = nightVal >= t3 ? caps.night_business_max_penalty : (nightVal >= t2 ? -7.2 : -3.6); delta += d; items.push(`야간상권 밀도 ${night}개소·가중 ${nightVal.toFixed(1)} (${d})`); }
+      if (nightVal >= t1) {
+        let d = nightVal >= t3 ? caps.night_business_max_penalty : (nightVal >= t2 ? -7.2 : -3.6);
+        let note = "";
+        if (pinEnv.atPoliceStation) {
+          d = Math.round(d * 0.5 * 10) / 10;
+          note = ", 치안기관 바로 앞 감점 완화";
+        }
+        delta += d;
+        items.push(`야간상권 밀도 ${night}개소·가중 ${nightVal.toFixed(1)} (${d}${note})`);
+      }
 
       const clampedDelta = Math.round(Math.max(-20, Math.min(20, delta)) * 10) / 10;
       const baseScore = Number(pred.calibratedSafetyScore);
@@ -516,11 +525,12 @@
           }, { location: pos, radius: Math.round(currentRadius / 2) });
         });
 
-      // 경찰서·지구대·파출소 각각 검색 후 병합(카카오 키워드 AND 검색 누락 방지)
+      // 경찰서·지구대·파출소 거리/위치 판별은 격자 스냅이 아닌 실제 핀 좌표(lat, lng) 기준으로 정확히 계산
+      const realPos = new kakao.maps.LatLng(lat, lng);
       const searchPoliceKw = (kw) => new Promise((resolve) => {
         places.keywordSearch(kw, (data, status) => {
           resolve(status === kakao.maps.services.Status.OK ? data : []);
-        }, { location: pos, radius: 5000, sort: kakao.maps.services.SortBy.DISTANCE });
+        }, { location: realPos, radius: 5000, sort: kakao.maps.services.SortBy.DISTANCE });
       });
 
       Promise.all([searchPoliceKw("경찰서"), searchPoliceKw("지구대"), searchPoliceKw("파출소")]).then((lists) => {
@@ -543,7 +553,7 @@
           const dist = nearest._dist;
           const walkMin = Math.max(1, Math.round(dist / 67));
           pinEnv.police = Math.min(3, sorted.filter(x => x._dist <= (currentRadius / 2)).length);
-          if (dist <= 40 || pinEnv.isPoliceBldg) {
+          if (dist <= 65 || pinEnv.isPoliceBldg) {
             pinEnv.atPoliceStation = true;
             pinEnv.atPoliceName = nearest.place_name || pinEnv.atPoliceName;
             pinEnv.police = Math.max(1, pinEnv.police);
