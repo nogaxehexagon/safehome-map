@@ -553,7 +553,7 @@
           const dist = nearest._dist;
           const walkMin = Math.max(1, Math.round(dist / 67));
           pinEnv.police = Math.min(3, sorted.filter(x => x._dist <= (currentRadius / 2)).length);
-          if (dist <= 65 || pinEnv.isPoliceBldg) {
+          if (dist <= 30 || pinEnv.isPoliceBldg) {
             pinEnv.atPoliceStation = true;
             pinEnv.atPoliceName = nearest.place_name || pinEnv.atPoliceName;
             pinEnv.police = Math.max(1, pinEnv.police);
